@@ -8,7 +8,7 @@ import {
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { QUERY_KEY } from '@/shared/constant';
-import { useAuth, useBoardNavigate } from '@/shared/hook';
+import { useAuth } from '@/shared/hook';
 
 import { getHomeNotice } from '@/feature/board/apis';
 
@@ -27,30 +27,6 @@ export default function HomeCard() {
   return (
     <div className={styles.layout}>
       <NoticeCard to='/board/notice' title={notice.title} />
-
-      {isLogin && <AttendanceCard />}
-    </div>
-  );
-}
-
-/**
- * TODO: 라우트 개선 작업 완료 후 기존 컴포넌트와 교체 예정
- */
-export function NewHomeCard() {
-  const { toNoticeList } = useBoardNavigate();
-
-  const { data: notice } = useSuspenseQuery({
-    queryKey: [QUERY_KEY.homeNotice],
-    queryFn: getHomeNotice,
-    staleTime: 1000 * 60 * 5,
-  });
-
-  const { status } = useAuth();
-  const isLogin = status === 'authenticated';
-
-  return (
-    <div className={styles.layout}>
-      <NoticeCard to={toNoticeList('notice')} title={notice.title} />
 
       {isLogin && <AttendanceCard />}
     </div>

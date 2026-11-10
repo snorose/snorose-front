@@ -1,6 +1,3 @@
-// 배너 슬라이드
-export { default as Slide } from './Slide/Slide';
-
 // 공지 / 출첵
 export { default as HomeCard } from './HomeCard/HomeCard';
 export { default as HomeCardErrorFallback } from './HomeCard/HomeCardErrorFallback';
