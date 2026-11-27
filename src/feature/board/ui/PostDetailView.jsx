@@ -27,6 +27,7 @@ import { sanitizePostHtml } from '@/feature/editor/lib/sanitize';
 
 import geminiBanner from '@/assets/banners/gemini-banner.png';
 import sponsorBanner from '@/assets/banners/sponsorBanner.png';
+import reindeerCloudLogo from '@/assets/images/ic-multi-cloud-logo-reindeer.svg';
 
 import editorStyles from '../../editor/component/EditorContainer/EditorContainer.module.css';
 import styles from './PostDetailView.module.css';
@@ -223,12 +224,19 @@ function MetaContainer({
     <div className={styles.metaContainer}>
       <div className={styles.meta}>
         <div className={styles.info}>
+          <img
+            src={reindeerCloudLogo}
+            width={25}
+            height={16}
+            alt='크리스마스 로고'
+          />
+          {/*}
           <IconMultiCloudLogo
             width={25}
             height={16}
             role='img'
             aria-label='로고'
-          />
+          /> */}
           <p className={styles.nickname}>{userDisplay || 'Unknown'}</p>
           {showBadge && (
             <Badge
