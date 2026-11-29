@@ -47,8 +47,6 @@
 }
 
 .title {
-  display: -webkit-box;
-
   flex: 1;
 
   min-width: 0;
@@ -57,15 +55,12 @@
 
   overflow: hidden;
   text-overflow: ellipsis;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
 
   font: var(--text-body-1-med);
 
   color: var(--black);
 
-  word-break: keep-all;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
 }
 
 .titleRow {
