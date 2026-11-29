@@ -1,19 +1,17 @@
 .container {
   padding: 1.3rem;
-
-  border-radius: 0.5rem;
-  background-color: var(--grey-1);
-
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  background-color: var(--grey-1);
+  border-radius: 0.5rem;
 }
 
 .body {
-  margin-bottom: 0.5rem;
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
 }
 
 .text {
@@ -22,13 +20,11 @@
 }
 
 .meta {
-  margin-bottom: 1rem;
-
   display: flex;
-  align-items: center;
   gap: 0.6rem;
+  align-items: center;
   min-width: 0;
-
+  margin-bottom: 1rem;
   font: var(--text-body-2-reg);
   color: var(--grey-4);
 }
@@ -47,35 +43,37 @@
 
 .dot {
   padding: 0;
-
   font-weight: 800;
 }
 
 .title {
+  display: -webkit-box;
+
   flex: 1;
+
   min-width: 0;
+
   margin-bottom: 0.6rem;
 
   overflow: hidden;
   text-overflow: ellipsis;
-
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   line-clamp: 1;
 
-  word-break: keep-all;
-
   font: var(--text-body-1-med);
+
   color: var(--black);
+
+  word-break: keep-all;
+  -webkit-box-orient: vertical;
 }
 
 .titleRow {
-  margin-bottom: 0.5rem;
   display: flex;
-  align-items: center;
   gap: 0.4rem;
+  align-items: center;
   min-width: 0;
+  margin-bottom: 0.5rem;
 }
 
 /* titleRow 안에 있을 때만 기존 margin 제거 */
@@ -84,34 +82,34 @@
 }
 
 .content {
+  display: -webkit-box;
+
   overflow: hidden;
   text-overflow: ellipsis;
-
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 
-  word-break: break-all;
-
   font: var(--text-body-1-reg);
+
   color: var(--grey-4);
+
+  word-break: break-all;
+  -webkit-box-orient: vertical;
 }
 
 .text blockquote {
-  margin: 0;
   padding: 0;
+  margin: 0;
   border-left: none;
 }
 
 .thumbnail {
-  width: 7.4rem;
-  margin-left: 2rem;
-  flex-shrink: 0;
-
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   justify-content: center;
+  width: 7.4rem;
+  margin-left: 2rem;
 }
 
 .thumbnailImg {
@@ -122,15 +120,14 @@
 
 .actionContainer {
   display: flex;
-  justify-content: flex-end;
   gap: 1rem;
+  justify-content: flex-end;
 }
 
 .action {
   display: flex;
-  align-items: center;
   gap: 0.6rem;
-
+  align-items: center;
   font: var(--text-body-2-reg);
   color: var(--grey-4);
 }
