@@ -12,7 +12,7 @@ import santaHat from '@/feature/my/component/CircleProfile/assets/il-santa-hat.s
 import { useTabView } from '@/feature/my/hook';
 
 import styles from './MyPage.module.css';
-const IS_CHRISTMAS_EVENT = true;
+
 const TABS = [
   { id: 'account', name: '계정 정보' },
   { id: 'activity', name: '내 활동' },
@@ -64,14 +64,12 @@ export default function MyPage() {
           </TabView>
         </div>
       </section>
-      {IS_CHRISTMAS_EVENT && (
-        <img
-          src={santaHat}
-          className={styles.santaHat}
-          alt=''
-          aria-hidden='true'
-        />
-      )}
+      <img
+        src={santaHat}
+        className={styles.santaHat}
+        alt=''
+        aria-hidden='true'
+      />
     </div>
   );
 }
