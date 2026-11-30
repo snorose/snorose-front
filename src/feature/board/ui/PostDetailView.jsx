@@ -21,6 +21,7 @@ import {
   FullScreenAttachment,
 } from '@/feature/attachment/component';
 import { PostModalRenderer } from '@/feature/board/component';
+import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { useIframeAutoResize } from '@/feature/editor/hook/useIframeAutoResize';
 import { preserveEmptyParagraphs } from '@/feature/editor/lib/emptyFormat';
 import { sanitizePostHtml } from '@/feature/editor/lib/sanitize';
@@ -40,7 +41,6 @@ export default function PostDetailView({
   deletePost,
   handleWithdrawReport,
   PostActionBar,
-  CommentInputContainer,
   Chip,
   Actions,
 }) {
@@ -180,7 +180,14 @@ export default function PostDetailView({
         {PostActionBar}
       </div>
 
-      <CommentInputContainer isNotice={data.isNotice} />
+      {data.isNotice ? (
+        <div className={styles.whiteBox} />
+      ) : (
+        <>
+          <CommentListSuspense />
+          <CommentInput />
+        </>
+      )}
 
       <MoreModal
         deletePost={deletePost}
