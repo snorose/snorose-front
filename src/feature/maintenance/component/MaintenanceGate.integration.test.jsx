@@ -5,6 +5,7 @@ import { AxiosError, AxiosHeaders } from 'axios';
 import { defaultAxios } from '@/axios';
 
 import { getMaintenanceStatus, setMaintenanceStatus } from '../config';
+import { refreshMaintenanceStatus } from '../status';
 import MaintenanceGate from './MaintenanceGate';
 
 jest.mock('@/apis/userInfo', () => ({ getMyPageUserInfo: jest.fn() }));
@@ -25,7 +26,7 @@ const inactive = {
 };
 const active = {
   inProgress: true,
-  title: '관리용 제목은 숨김',
+  title: '정기 점검',
   endAt: '2026-11-25 19:00:00',
   imageUrl: 'https://example.com/notice.jpg',
   noticeMessage: '등록한 안내 문구',
@@ -70,7 +71,7 @@ it('shows registered content to guests and restores service when the server ends
     'src',
     active.imageUrl
   );
-  expect(screen.queryByText('관리용 제목은 숨김')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '정기 점검' })).toBeVisible();
   expect(
     screen.queryByRole('button', { name: '서비스 화면' })
   ).not.toBeInTheDocument();
@@ -112,3 +113,74 @@ it('replaces a service error with the maintenance notice instead of leaving the 
   expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
   expect(screen.getByText('등록한 안내 문구')).toBeVisible();
 });
+
+it.each(['before', 'after'])(
+  'ignores an old inactive response arriving %s the new status response',
+  async (order) => {
+    const complete = [];
+    defaultAxios.defaults.adapter = jest.fn(
+      (config) =>
+        new Promise((resolve) => {
+          complete.push((result) =>
+            resolve({
+              config,
+              status: 200,
+              statusText: 'OK',
+              headers: new AxiosHeaders(),
+              data: { isSuccess: true, result },
+            })
+          );
+        })
+    );
+    await openPage();
+    expect(complete).toHaveLength(1);
+    expect(screen.getByRole('button', { name: '서비스 화면' })).toBeVisible();
+
+    await act(async () => {
+      await defaultAxios
+        .get('/v1/example', {
+          adapter: async (config) => {
+            throw new AxiosError('maintenance', undefined, config, undefined, {
+              config,
+              status: 503,
+              statusText: 'Unavailable',
+              headers: new AxiosHeaders(),
+              data: { code: 2135 },
+            });
+          },
+        })
+        .catch(() => {});
+    });
+    expect(complete).toHaveLength(2);
+    expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+
+    if (order === 'after') {
+      await act(async () => complete[1](active));
+    }
+    await act(async () => complete[0](inactive));
+    expect(getMaintenanceStatus().inProgress).toBe(true);
+    expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: '서비스 화면' })).toBeNull();
+
+    if (order === 'before') {
+      // 이전 요청의 정리가 새 요청을 지우지 않아야 합니다.
+      void refreshMaintenanceStatus(true);
+      await act(async () => {});
+    }
+    expect(complete).toHaveLength(2);
+    if (order === 'before') {
+      await act(async () => complete[1](active));
+    }
+    expect(screen.getByText('등록한 안내 문구')).toBeVisible();
+
+    defaultAxios.defaults.adapter = jest.fn(async (config) => ({
+      config,
+      status: 200,
+      statusText: 'OK',
+      headers: new AxiosHeaders(),
+      data: { isSuccess: true, result: inactive },
+    }));
+    await act(async () => fireEvent.focus(window));
+    expect(screen.getByRole('button', { name: '서비스 화면' })).toBeVisible();
+  }
+);

@@ -23,7 +23,12 @@ export const getMaintenanceStatus = store.getState;
 export const subscribeMaintenanceStatus = store.subscribe;
 export const MAINTENANCE_ALLOWED_ROLES: readonly number[] = [ROLE.admin];
 
+let statusVersion = 0;
+
+export const getMaintenanceStatusVersion = () => statusVersion;
+
 export function setMaintenanceStatus(status: MaintenanceStatus) {
+  statusVersion += 1;
   store.setState(status, true);
 }
 
