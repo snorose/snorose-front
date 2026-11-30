@@ -90,7 +90,7 @@ function Meta({
         src={reindeerCloudLogo}
         width={22}
         height={17}
-        alt='크리스마스 임시 로고'
+        alt='크리스마스 로고'
       />
       <div className={styles.userDisplay} title={userDisplay || undefined}>
         {userDisplay}
