@@ -5,6 +5,7 @@ export const INQUIRY_PLACEHOLDERS = {
 } as const;
 
 export const INQUIRY_STATUS_MAP = {
-  PENDING: { label: '답변 전', variant: 'grey' },
+  PENDING: { label: '확인 중', variant: 'grey' },
+  HOLD: { lable: '확인 중', variant: 'grey' },
   COMPLETED: { label: '답변 완료', variant: 'gradient' },
 } as const;
