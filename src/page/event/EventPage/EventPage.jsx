@@ -18,7 +18,6 @@ import {
 import { useQuery } from '@tanstack/react-query';
 
 import {
-  AttachmentSwiper,
   BackAppBar,
   Badge,
   FetchLoading,
@@ -31,9 +30,10 @@ import { useModalReset } from '@/shared/hook/useBlocker';
 import { DateTime, getBoard } from '@/shared/lib';
 
 import {
+  AttachmentSwiper,
   FullScreenAttachment,
-  PostModalRenderer,
-} from '@/feature/board/component';
+} from '@/feature/attachment/component';
+import { PostModalRenderer } from '@/feature/board/component';
 import { useDeletePostHandler } from '@/feature/board/hook/useDeletePostHandler';
 import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { useCommentContext } from '@/feature/comment/context';

@@ -24,7 +24,7 @@ import { ModalContext } from '@/shared/context/ModalContext';
 import { useAuth, useBlocker, useModal, useToast } from '@/shared/hook';
 import { DateTime, getBoard } from '@/shared/lib';
 
-import { AttachmentBar } from '@/feature/board/component';
+import { AttachmentBar } from '@/feature/attachment/component';
 import { preserveEmptyParagraphs, sanitizeHtml } from '@/feature/editor/lib';
 import { EventForm, NoticeForm } from '@/feature/event/component';
 import EventEditorToolbar from '@/feature/event/component/EventEditorToolbar/EventEditorToolbar';
