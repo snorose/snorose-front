@@ -47,7 +47,11 @@ export default function MaintenanceGate({ children }) {
     check();
     const unsubscribeStatus = subscribeMaintenanceStatus((next, previous) => {
       // 일반 요청에서 점검 오류를 받으면 안내 내용을 바로 가져옵니다.
-      if (next.inProgress && !previous.inProgress) {
+      if (
+        next.inProgress &&
+        (!previous.inProgress ||
+          (previous.endAt != null && next.endAt === null))
+      ) {
         void refreshMaintenanceStatus(true);
       }
     });

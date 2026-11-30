@@ -184,3 +184,70 @@ it.each(['before', 'after'])(
     expect(screen.getByRole('button', { name: '서비스 화면' })).toBeVisible();
   }
 );
+
+it('blocks again after a maintenance error with an expired end time while fresh status is delayed', async () => {
+  const expired = { ...active, endAt: '2026-11-25 18:00:00' };
+  setMaintenanceStatus(expired);
+  const complete = [];
+  defaultAxios.defaults.adapter = jest.fn(
+    (config) =>
+      new Promise((resolve) => {
+        complete.push((result) =>
+          resolve({
+            config,
+            status: 200,
+            statusText: 'OK',
+            headers: new AxiosHeaders(),
+            data: { isSuccess: true, result },
+          })
+        );
+      })
+  );
+  await openPage();
+  expect(screen.getByRole('button', { name: '서비스 화면' })).toBeVisible();
+  expect(complete).toHaveLength(1);
+
+  await act(async () => {
+    await defaultAxios
+      .get('/v1/example', {
+        adapter: async (config) => {
+          throw new AxiosError('maintenance', undefined, config, undefined, {
+            config,
+            status: 503,
+            statusText: 'Unavailable',
+            headers: new AxiosHeaders(),
+            data: { code: 2135 },
+          });
+        },
+      })
+      .catch(() => {});
+  });
+  expect(getMaintenanceStatus().endAt).toBeNull();
+  expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: '서비스 화면' })).toBeNull();
+  expect(screen.queryByText(/서비스 이용 재개 예정/)).toBeNull();
+  expect(complete).toHaveLength(2);
+  const serviceAdapter = jest.fn();
+  await expect(
+    defaultAxios.get('/v1/example', { adapter: serviceAdapter })
+  ).rejects.toMatchObject({ name: 'MaintenanceBlockedError' });
+  expect(serviceAdapter).not.toHaveBeenCalled();
+
+  await act(async () => complete[0](expired));
+  expect(getMaintenanceStatus().endAt).toBeNull();
+  expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+
+  await act(async () => complete[1](active));
+  expect(getMaintenanceStatus().endAt).toBe(active.endAt);
+  expect(screen.getByText(/서비스 이용 재개 예정/)).toBeVisible();
+
+  defaultAxios.defaults.adapter = jest.fn(async (config) => ({
+    config,
+    status: 200,
+    statusText: 'OK',
+    headers: new AxiosHeaders(),
+    data: { isSuccess: true, result: inactive },
+  }));
+  await act(async () => fireEvent.focus(window));
+  expect(screen.getByRole('button', { name: '서비스 화면' })).toBeVisible();
+});

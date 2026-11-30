@@ -114,6 +114,7 @@ export function isMaintenanceBlockedError(error: unknown) {
 subscribeMaintenanceStatus((next, previous) => {
   if (next.inProgress !== previous.inProgress) {
     invalidateMaintenanceSession();
-    void refreshMaintenanceAccess();
   }
+  // 종료 예정 시각만 바뀌어도 실제 점검 여부가 달라질 수 있습니다.
+  void refreshMaintenanceAccess();
 });

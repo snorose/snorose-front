@@ -54,7 +54,12 @@ export function createAxiosClient(config?: AxiosRequestConfig): AxiosInstance {
   });
   client.interceptors.response.use(undefined, (error) => {
     if (error.response?.status === 503 && error.response?.data?.code === 2135) {
-      setMaintenanceStatus({ ...getMaintenanceStatus(), inProgress: true });
+      // 서버가 점검 중임을 확인했으므로 기존 종료 예정 시각은 무효화합니다.
+      setMaintenanceStatus({
+        ...getMaintenanceStatus(),
+        inProgress: true,
+        endAt: null,
+      });
     }
     return Promise.reject(error);
   });
