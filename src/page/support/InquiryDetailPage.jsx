@@ -108,8 +108,9 @@ function InquiryDetailLoader() {
       </PostLayout>
 
       <CommentListSuspense />
-      {(data.status === 'PENDING') | //
-        (data.status === 'HOLD') && <CommentInput />}
+      {(data.status === 'PENDING' || data.status === 'HOLD') && (
+        <CommentInput />
+      )}
 
       <PostModalRenderer
         handleEdit={() => {
