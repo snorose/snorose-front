@@ -15,7 +15,7 @@ export type InquiryReadResponse = {
     | 'EVENT_INQUIRY'
     | 'NOTICE_INQUIRY'
     | 'ETC_INQUIRY';
-  status: 'PENDING' | 'COMPLETED';
+  status: 'PENDING' | 'HOLD' | 'COMPLETED';
   commentCount: number;
   createdAt: string;
   updatedAt: string | null;
