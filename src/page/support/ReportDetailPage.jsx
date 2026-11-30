@@ -23,7 +23,7 @@ import {
 import { Content, PostModalRenderer } from '@/feature/board/component';
 import { CommentActionButton } from '@/feature/board/component/PostActionBar/PostActionBar';
 import PostLayout from '@/feature/board/PostLayout/PostLayout';
-import { CommentInputContainer } from '@/feature/comment/component';
+import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { REPORT_STATUS_MAP } from '@/feature/support/constant';
 import useReportDetail from '@/feature/support/hook/useReportDetail';
 import useWithdrawReport from '@/feature/support/hook/useWithdrawReport';
@@ -142,7 +142,8 @@ function ReportDetailLoader() {
         </PostLayout.Footer>
       </PostLayout>
 
-      <CommentInputContainer />
+      <CommentListSuspense />
+      <CommentInput />
 
       <PostModalRenderer
         handleWithdrawReport={() => withdrawReport(reportId)}

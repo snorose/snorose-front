@@ -22,7 +22,7 @@ import {
 import { Content, PostModalRenderer } from '@/feature/board/component';
 import { CommentActionButton } from '@/feature/board/component/PostActionBar/PostActionBar';
 import PostLayout from '@/feature/board/PostLayout/PostLayout';
-import { CommentInputContainer } from '@/feature/comment/component';
+import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { INQUIRY_STATUS_MAP } from '@/feature/support/constant';
 import useInquiryDelete from '@/feature/support/hook/useInquiryDelete';
 import useInquiryDetail from '@/feature/support/hook/useInquiryDetail';
@@ -107,7 +107,8 @@ function InquiryDetailLoader() {
         </PostLayout.Footer>
       </PostLayout>
 
-      <CommentInputContainer />
+      <CommentListSuspense />
+      <CommentInput />
 
       <PostModalRenderer
         handleEdit={() => {

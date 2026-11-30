@@ -78,7 +78,6 @@ function PostDetailLoader() {
           <PostActionBar.Scrap {...data} />
         </PostActionBar>
       }
-      CommentInputContainer={CommentInputContainer}
       Actions={
         <>
           {!data.isNotice && data.isWriter && (

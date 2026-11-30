@@ -115,6 +115,14 @@
   border-radius: 0.5rem;
 }
 
+/* comment */
+
+.whiteBox {
+  width: 100%;
+  height: 5rem;
+  background-color: #fff;
+}
+
 /* 기존 후원 배너만 모바일에서 높이를 고정하고 양옆 크롭 */
 @media (max-width: 768px) {
   .croppedBanner {
