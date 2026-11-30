@@ -1,6 +1,6 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 
-import { authAxios, defaultAxios } from '@/axios';
+import { defaultAxios, refreshClient } from '@/axios';
 
 import {
   isMaintenanceBlockedError,
@@ -23,7 +23,7 @@ const active = {
   endAt: '2026-11-22 19:00:00',
   imageUrl: 'https://example.com/notice.png',
 };
-const originalAdapter = authAxios.defaults.adapter;
+const originalRefreshAdapter = refreshClient.defaults.adapter;
 const originalPublicAdapter = defaultAxios.defaults.adapter;
 
 beforeEach(() => {
@@ -32,7 +32,7 @@ beforeEach(() => {
   setMaintenanceRoleVerifier(jest.fn().mockResolvedValue(2));
 });
 afterEach(() => {
-  authAxios.defaults.adapter = originalAdapter;
+  refreshClient.defaults.adapter = originalRefreshAdapter;
   defaultAxios.defaults.adapter = originalPublicAdapter;
 });
 
@@ -52,7 +52,7 @@ it('checks maintenance and its end without authentication', async () => {
   expect(getMaintenanceStatus().inProgress).toBe(false);
 });
 
-it('fetches authenticated status during maintenance and restores service on the next inactive response', async () => {
+it('fetches public status while logged in and restores service on the next inactive response', async () => {
   localStorage.setItem('accessToken', 'status-session');
   setMaintenanceStatus(active);
   const adapter = jest.fn(async (config) => ({
@@ -62,12 +62,10 @@ it('fetches authenticated status during maintenance and restores service on the 
     headers: new AxiosHeaders(),
     data: { isSuccess: true, result: active },
   }));
-  authAxios.defaults.adapter = adapter;
+  defaultAxios.defaults.adapter = adapter;
   await refreshMaintenanceStatus(true);
   expect(adapter.mock.calls[0][0].url).toBe('/v1/server-maintenance/status');
-  expect(adapter.mock.calls[0][0].headers.get('Authorization')).toBe(
-    'Bearer status-session'
-  );
+  expect(adapter.mock.calls[0][0].headers.get('Authorization')).toBeUndefined();
   expect(getMaintenanceStatus()).toEqual(active);
   adapter.mockImplementation(async (config) => ({
     config,
@@ -84,7 +82,7 @@ it('deduplicates concurrent lookups and retains status on failure', async () => 
   localStorage.setItem('accessToken', 'failure-session');
   setMaintenanceStatus(active);
   const adapter = jest.fn().mockRejectedValue(new Error('offline'));
-  authAxios.defaults.adapter = adapter;
+  defaultAxios.defaults.adapter = adapter;
   await Promise.all([
     refreshMaintenanceStatus(true),
     refreshMaintenanceStatus(true),
@@ -93,6 +91,43 @@ it('deduplicates concurrent lookups and retains status on failure', async () => 
   expect(getMaintenanceStatus()).toEqual(active);
 });
 
+it.each(['unauthorized', 'network'])(
+  'preserves login tokens and maintenance status without refreshing on a %s failure',
+  async (failure) => {
+    localStorage.setItem('accessToken', 'existing-access-token');
+    localStorage.setItem('refreshToken', 'existing-refresh-token');
+    setMaintenanceStatus(active);
+    const refreshAdapter = jest.fn().mockRejectedValue(new Error('offline'));
+    refreshClient.defaults.adapter = refreshAdapter;
+    const adapter = jest.fn(async (config) => {
+      throw new AxiosError(
+        failure,
+        undefined,
+        config,
+        undefined,
+        failure === 'unauthorized'
+          ? {
+              config,
+              status: 401,
+              statusText: 'Unauthorized',
+              headers: new AxiosHeaders(),
+              data: {},
+            }
+          : undefined
+      );
+    });
+    defaultAxios.defaults.adapter = adapter;
+
+    await refreshMaintenanceStatus(true);
+
+    expect(adapter).toHaveBeenCalledTimes(1);
+    expect(refreshAdapter).not.toHaveBeenCalled();
+    expect(localStorage.getItem('accessToken')).toBe('existing-access-token');
+    expect(localStorage.getItem('refreshToken')).toBe('existing-refresh-token');
+    expect(getMaintenanceStatus()).toEqual(active);
+  }
+);
+
 it('ignores a response from a logged-out session', async () => {
   localStorage.setItem('accessToken', 'old-session');
   let resolveResponse;
@@ -100,7 +135,7 @@ it('ignores a response from a logged-out session', async () => {
   const started = new Promise<void>((resolve) => {
     markStarted = resolve;
   });
-  authAxios.defaults.adapter = (config) =>
+  defaultAxios.defaults.adapter = (config) =>
     new Promise((resolve) => {
       markStarted();
       resolveResponse = () =>

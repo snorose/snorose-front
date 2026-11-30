@@ -1,4 +1,4 @@
-import { authAxios, defaultAxios } from '@/axios';
+import { defaultAxios } from '@/axios';
 
 import { MaintenanceStatus, setMaintenanceStatus } from './config';
 
@@ -15,9 +15,8 @@ export function refreshMaintenanceStatus(force = false): Promise<void> {
   }
   lastToken = token;
   lastChecked = Date.now();
-  // 비로그인 사용자도 점검 종료를 확인할 수 있어야 합니다.
-  const client = token ? authAxios : defaultAxios;
-  const request = client
+  // 공개 상태 조회 실패가 토큰 재발급이나 로그인 상태에 영향을 주지 않도록 합니다.
+  const request = defaultAxios
     .get('/v1/server-maintenance/status')
     .then(({ data }) => {
       if (localStorage.getItem('accessToken') !== token) return;
