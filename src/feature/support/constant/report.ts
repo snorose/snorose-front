@@ -22,8 +22,8 @@ export const REPORT_PLACEHOLDERS = {
 } as const;
 
 export const REPORT_STATUS_MAP = {
-  PENDING: { label: '답변 전', variant: 'grey' },
-  COMPLETED: { label: '답변 완료', variant: 'gradient' },
+  PENDING: { label: '확인 중', variant: 'grey' },
+  COMPLETED: { label: '처리 완료', variant: 'gradient' },
   WITHDRAWN: { label: '철회', variant: 'grey' },
 } as const;
 
