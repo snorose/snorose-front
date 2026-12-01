@@ -126,6 +126,11 @@ const getRolesForReadBoard = (boardPath) => {
     case 'promotion':
     case 'living':
     case 'women-studies':
+    case 'meme-archive':
+    case 'queer-community':
+    case 'contest-study':
+    case 'part-time-job':
+    case 'graduate-school':
       return [ROLE.user, ROLE.admin, ROLE.official];
     // 그 외 경로는 아무도 열람할 수 없음
     default:
@@ -163,6 +168,11 @@ const getRolesForWriteBoard = (boardPath) => {
     case 'promotion':
     case 'living':
     case 'women-studies':
+    case 'meme-archive':
+    case 'queer-community':
+    case 'contest-study':
+    case 'part-time-job':
+    case 'graduate-school':
       return [ROLE.user, ROLE.admin, ROLE.official];
     // 리자·공식계정만 작성 가능 (공지사항·공식 게시판)
     case 'notice':
@@ -204,6 +214,10 @@ const boardPaths = [
   'sport',
   'game',
   'study-abroad',
+  'club',
+  'promotion',
+  'living',
+  'women-studies',
 ];
 
 const createBoardRoutes = (paths, feature, forceOff = false) => {

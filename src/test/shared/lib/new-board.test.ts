@@ -11,7 +11,7 @@ describe('NEW_BOARD_KEYS', () => {
 });
 
 describe('isNewBoardPost', () => {
-  it.each([70, 25, 1015, 1016])(
+  it.each([1017, 1018, 55, 56, 57])(
     '신규 게시판 id(%i) 게시글을 걸러낸다',
     (boardId) => {
       expect(isNewBoardPost({ boardId })).toBe(true);
@@ -19,10 +19,10 @@ describe('isNewBoardPost', () => {
   );
 
   it('문자열 id로 내려와도 걸러낸다', () => {
-    expect(isNewBoardPost({ boardId: '70' })).toBe(true);
+    expect(isNewBoardPost({ boardId: '1017' })).toBe(true);
   });
 
-  it.each(['동아리 이모저모', '홍보게시판', '리빙·소품', '여성학'])(
+  it.each(['짤모음.zip', '레숙비언', '공모전·스터디', '아르바이트', '대학원'])(
     'boardName(%s)만 있어도 걸러낸다',
     (boardName) => {
       expect(isNewBoardPost({ boardName })).toBe(true);
@@ -34,6 +34,19 @@ describe('isNewBoardPost', () => {
     expect(
       isNewBoardPost({ boardId: 71, boardName: '교환학생·어학연수' })
     ).toBe(false);
+  });
+
+  it('피처 플래그가 해제된 기존 게시판은 통과시킨다', () => {
+    expect(isNewBoardPost({ boardId: 70, boardName: '동아리 이모저모' })).toBe(
+      false
+    );
+    expect(isNewBoardPost({ boardId: 25, boardName: '홍보게시판' })).toBe(
+      false
+    );
+    expect(isNewBoardPost({ boardId: 1015, boardName: '리빙·소품' })).toBe(
+      false
+    );
+    expect(isNewBoardPost({ boardId: 1016, boardName: '여성학' })).toBe(false);
   });
 
   it('게시판 정보가 없으면 통과시킨다', () => {
