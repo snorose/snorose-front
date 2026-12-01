@@ -20,6 +20,7 @@
   transform: translateX(-50%);
 }
 
+.profileImage img,
 .profileImage svg {
   display: block;
   width: 100%;
@@ -29,12 +30,18 @@
   border-radius: 50%;
 }
 
-/* 시즌 종료 시 이 블록을 제거하고, 기존 원형 프로필 스타일에 img 선택자를 다시 추가 */
-.profileImage img {
-  display: block;
+/* 시즌 종료 후 삭제 */
+.profileImage .santaProfileImage {
   flex-shrink: 0;
+
   align-self: flex-end;
+
   width: 14rem;
   max-width: none;
   height: auto;
+  aspect-ratio: auto;
+
+  object-fit: contain;
+
+  border-radius: 0;
 }
