@@ -14,7 +14,8 @@
 
   padding: 0.6rem;
 
-  overflow: hidden;
+  /* 산타모자용 visible로 변경 */
+  overflow: visible;
 
   transform: translateX(-50%);
 }
@@ -27,4 +28,20 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
+}
+
+/* 시즌 종료 후 삭제 */
+.profileImage .santaProfileImage {
+  flex-shrink: 0;
+
+  align-self: flex-end;
+
+  width: 14rem;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+
+  object-fit: contain;
+
+  border-radius: 0;
 }
