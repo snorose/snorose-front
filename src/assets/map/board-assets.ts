@@ -341,7 +341,7 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
     category: IllustrationFolderPhoto,
     categoryLayout: {
       right: '1.1rem',
-      bottom: '0.6rem',
+      bottom: '0.44rem',
       width: '7.6rem',
       height: '7.9rem',
     },
@@ -350,7 +350,7 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
     category: IllustrationHeart,
     categoryLayout: {
       right: '1.1rem',
-      bottom: '0.6rem',
+      bottom: '-0.6rem',
       width: '5.5rem',
       height: '7rem',
     },
@@ -359,7 +359,7 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
     category: IllustrationTrophy,
     categoryLayout: {
       right: '1.1rem',
-      bottom: '0.6rem',
+      bottom: '1.52rem',
       width: '8.4rem',
       height: '6.2rem',
     },
@@ -368,7 +368,7 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
     category: IllustrationCup,
     categoryLayout: {
       right: '1.1rem',
-      bottom: '0.6rem',
+      bottom: '1.6rem',
       width: '6.9rem',
       height: '6.1rem',
     },
@@ -377,7 +377,7 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
     category: IllustrationFlask,
     categoryLayout: {
       right: '1.1rem',
-      bottom: '0.6rem',
+      bottom: '1.6rem',
       width: '8.5rem',
       height: '6.9rem',
     },
