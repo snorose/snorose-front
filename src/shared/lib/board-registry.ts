@@ -188,6 +188,18 @@ const CULTURE = [
     name: '여성학',
     desc: '여성학 정보·토론 커뮤니티',
   },
+  {
+    key: 'meme-archive',
+    id: 1017,
+    name: '짤모음.zip',
+    desc: '눈송짤·기타짤 모음 커뮤니티',
+  },
+  {
+    key: 'queer-community',
+    id: 1018,
+    name: '레숙비언',
+    desc: '퀴어 눈송이 커뮤니티',
+  },
 ] as const satisfies readonly Board[];
 const CAMPUS = [
   {
@@ -210,6 +222,24 @@ const CAREER = [
     id: 54,
     name: '어학·자격증',
     desc: '어학·자격증 정보·공부 커뮤니티',
+  },
+  {
+    key: 'contest-study',
+    id: 55,
+    name: '공모전·스터디',
+    desc: '공모전·스터디 정보 공유 커뮤니티',
+  },
+  {
+    key: 'part-time-job',
+    id: 56,
+    name: '아르바이트',
+    desc: '아르바이트 정보·후기 커뮤니티',
+  },
+  {
+    key: 'graduate-school',
+    id: 57,
+    name: '대학원',
+    desc: '대학원 준비·생활 커뮤니티',
   },
 ] as const satisfies readonly Board[];
 

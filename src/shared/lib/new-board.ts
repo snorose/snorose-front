@@ -2,10 +2,11 @@ import { BOARD_REGISTRY } from './board-registry';
 
 // 피처 플래그(new-board)로 노출을 제어하는 게시판
 export const NEW_BOARD_KEYS = [
-  'club',
-  'promotion',
-  'living',
-  'women-studies',
+  'meme-archive',
+  'queer-community',
+  'contest-study',
+  'part-time-job',
+  'graduate-school',
 ] as const;
 
 const NEW_BOARDS = NEW_BOARD_KEYS.map((key) => BOARD_REGISTRY.find(key));
