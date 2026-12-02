@@ -6,11 +6,15 @@ import {
   IllustrationBookshelf,
   IllustrationBoxStarsCircle,
   IllustrationBoxStarsOpen,
+  IllustrationCup,
   IllustrationDumbbellTowel,
+  IllustrationFlask,
+  IllustrationFolderPhoto,
   IllustrationFolderSearch,
   IllustrationFrameRope,
   IllustrationGamepad,
   IllustrationGlobe,
+  IllustrationHeart,
   IllustrationHeartPill,
   IllustrationIceCupBowl,
   IllustrationLampVase,
@@ -32,6 +36,7 @@ import {
   IllustrationStage,
   IllustrationStarHonorBoard,
   IllustrationSuitcase,
+  IllustrationTrophy,
   IllustrationTv,
 } from '@snorose/icons';
 import type { ComponentType, SVGProps } from 'react';
@@ -330,6 +335,51 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
       bottom: '0.6rem',
       width: '10.2rem',
       height: '7.6rem',
+    },
+  },
+  'meme-archive': {
+    category: IllustrationFolderPhoto,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '7.6rem',
+      height: '7.9rem',
+    },
+  },
+  'queer-community': {
+    category: IllustrationHeart,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '5.5rem',
+      height: '7rem',
+    },
+  },
+  'contest-study': {
+    category: IllustrationTrophy,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '8.4rem',
+      height: '6.2rem',
+    },
+  },
+  'part-time-job': {
+    category: IllustrationCup,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '6.9rem',
+      height: '6.1rem',
+    },
+  },
+  'graduate-school': {
+    category: IllustrationFlask,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '8.5rem',
+      height: '6.9rem',
     },
   },
 };
