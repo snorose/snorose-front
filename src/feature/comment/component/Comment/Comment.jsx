@@ -26,6 +26,8 @@ import {
 import { useCommentContext } from '@/feature/comment/context';
 import { useLike } from '@/feature/like/hook';
 
+import reindeerCloudLogo from '@/assets/images/ic-multi-cloud-logo-reindeer.svg';
+
 import styles from './Comment.module.css';
 
 const Comment = forwardRef((props, ref) => {
@@ -124,12 +126,18 @@ const Comment = forwardRef((props, ref) => {
         <div className={styles.commentTop}>
           <div className={styles.commentTopLeft}>
             <div className={styles.cloud}>
-              <IconMultiCloudLogo
+              <img
+                src={reindeerCloudLogo}
+                width={22}
+                height={14}
+                alt='크리스마스 로고'
+              />
+              {/*<IconMultiCloudLogo
                 width={22}
                 height={14}
                 role='img'
                 aria-label='로고'
-              />
+              />*/}
             </div>
             <p className={`${isWriterWithdrawn && styles.isWriterWithdrawn}`}>
               {isWriterWithdrawn ? '(알 수 없음)' : userDisplay}

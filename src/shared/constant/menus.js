@@ -90,11 +90,7 @@ export const SIDEBAR_MENUS = Object.freeze([
       { to: '/board/large-snow', name: '함박눈방' },
       { to: '/board/permanent-snow', name: '만년설방' },
       { to: '/board/besookt', name: '베숙트' },
-      {
-        to: '/board/promotion',
-        name: '홍보게시판',
-        feature: FEATURE_FLAG.newBoard,
-      },
+      { to: '/board/promotion', name: '홍보게시판' },
     ],
   },
   {
@@ -136,14 +132,16 @@ export const SIDEBAR_MENUS = Object.freeze([
       { to: '/board/beauty', name: '뷰티' },
       { to: '/board/game', name: '게임' },
       { to: '/board/finance', name: '금융' },
+      { to: '/board/living', name: '리빙·소품' },
+      { to: '/board/women-studies', name: '여성학' },
       {
-        to: '/board/living',
-        name: '리빙·소품',
+        to: '/board/meme-archive',
+        name: '짤모음.zip',
         feature: FEATURE_FLAG.newBoard,
       },
       {
-        to: '/board/women-studies',
-        name: '여성학',
+        to: '/board/queer-community',
+        name: '레숙비언',
         feature: FEATURE_FLAG.newBoard,
       },
     ],
@@ -151,18 +149,31 @@ export const SIDEBAR_MENUS = Object.freeze([
   {
     to: '/board',
     title: '커리어',
-    items: [{ to: '/board/certification', name: '어학·자격증' }],
+    items: [
+      { to: '/board/certification', name: '어학·자격증' },
+      {
+        to: '/board/contest-study',
+        name: '공모전·스터디',
+        feature: FEATURE_FLAG.newBoard,
+      },
+      {
+        to: '/board/part-time-job',
+        name: '아르바이트',
+        feature: FEATURE_FLAG.newBoard,
+      },
+      {
+        to: '/board/graduate-school',
+        name: '대학원',
+        feature: FEATURE_FLAG.newBoard,
+      },
+    ],
   },
   {
     to: '/board',
     title: '캠퍼스',
     items: [
       { to: '/board/study-abroad', name: '교환학생·어학연수' },
-      {
-        to: '/board/club',
-        name: '동아리 이모저모',
-        feature: FEATURE_FLAG.newBoard,
-      },
+      { to: '/board/club', name: '동아리 이모저모' },
     ],
   },
   {

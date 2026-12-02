@@ -8,6 +8,8 @@ import { useToast } from '@/shared/hook';
 import { useCommentContext } from '@/feature/comment/context';
 import { useComment } from '@/feature/comment/hook';
 
+import reindeerCloudLogo from '@/assets/images/ic-multi-cloud-logo-reindeer.svg';
+
 import styles from './CommentInput.module.css';
 const CommentInput = () => {
   const { editComment, createComment, loading, setLoading } = useComment();
@@ -84,12 +86,18 @@ const CommentInput = () => {
       onClick={(event) => event.stopPropagation()}
     >
       <div className={styles.inputBar}>
-        <IconMultiCloudLogo
+        <img
+          src={reindeerCloudLogo}
+          width={22}
+          height={14}
+          alt='크리스마스 로고'
+        />
+        {/*<IconMultiCloudLogo
           width={22}
           height={14}
           role='img'
           aria-label='로고'
-        />
+        />*/}
         <TextareaAutosize
           ref={inputRef}
           className={styles.inputZone}

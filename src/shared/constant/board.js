@@ -69,6 +69,11 @@ export const BOARD_ID = Object.freeze({
   promotion: 25,
   living: 1015,
   'women-studies': 1016,
+  'meme-archive': 1017,
+  'queer-community': 1018,
+  'contest-study': 55,
+  'part-time-job': 56,
+  'graduate-school': 57,
 });
 
 export const BOARDS = Object.freeze([
@@ -217,6 +222,31 @@ export const BOARDS = Object.freeze([
     name: '여성학',
     path: '/board/women-studies',
   },
+  {
+    id: 1017,
+    name: '짤모음.zip',
+    path: '/board/meme-archive',
+  },
+  {
+    id: 1018,
+    name: '레숙비언',
+    path: '/board/queer-community',
+  },
+  {
+    id: 55,
+    name: '공모전·스터디',
+    path: '/board/contest-study',
+  },
+  {
+    id: 56,
+    name: '아르바이트',
+    path: '/board/part-time-job',
+  },
+  {
+    id: 57,
+    name: '대학원',
+    path: '/board/graduate-school',
+  },
 ]);
 
 export const BOARD_MENUS = [
@@ -283,7 +313,6 @@ export const BOARD_MENUS = [
     title: '홍보게시판',
     desc: '홍보·소식 공유 커뮤니티',
     category: BOARD_CATEGORY.COMMUNITY,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 32,
@@ -404,7 +433,6 @@ export const BOARD_MENUS = [
     title: '동아리 이모저모',
     desc: '동아리 정보·활동 커뮤니티',
     category: BOARD_CATEGORY.CAMPUS,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 1007,
@@ -485,7 +513,6 @@ export const BOARD_MENUS = [
     title: '리빙·소품',
     desc: '생활용품·소품 정보·후기 커뮤니티',
     category: BOARD_CATEGORY.CULTURE,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 1016,
@@ -494,6 +521,50 @@ export const BOARD_MENUS = [
     title: '여성학',
     desc: '여성학 정보·토론 커뮤니티',
     category: BOARD_CATEGORY.CULTURE,
+  },
+  {
+    id: 1017,
+    to: '/board/meme-archive',
+    textId: 'meme-archive',
+    title: '짤모음.zip',
+    desc: '짤·밈 공유 커뮤니티',
+    category: BOARD_CATEGORY.CULTURE,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 1018,
+    to: '/board/queer-community',
+    textId: 'queer-community',
+    title: '레숙비언',
+    desc: '성소수자 눈송이들의 일상·소통 커뮤니티',
+    category: BOARD_CATEGORY.CULTURE,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 55,
+    to: '/board/contest-study',
+    textId: 'contest-study',
+    title: '공모전·스터디',
+    desc: '공모전 정보·스터디 모집 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 56,
+    to: '/board/part-time-job',
+    textId: 'part-time-job',
+    title: '아르바이트',
+    desc: '아르바이트 정보·후기 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 57,
+    to: '/board/graduate-school',
+    textId: 'graduate-school',
+    title: '대학원',
+    desc: '대학원 진학·생활 정보 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
     feature: FEATURE_FLAG.newBoard,
   },
 ];
@@ -559,6 +630,19 @@ export const GAME_CATEGORIES = Object.freeze(['PC', '모바일', '기타']);
 
 export const CERTIFICATION_CATEGORIES = Object.freeze(['어학', '자격증']);
 
+export const MEME_ARCHIVE_CATEGORIES = Object.freeze(['눈송짤', '기타짤']);
+
+export const CONTEST_STUDY_CATEGORIES = Object.freeze(['공모전', '스터디']);
+
+export const PART_TIME_JOB_CATEGORIES = Object.freeze(['구인', '잡담', '후기']);
+
+export const GRADUATE_SCHOOL_CATEGORIES = Object.freeze([
+  '국내 준비',
+  '해외 준비',
+  '대학원 생활',
+  '기타',
+]);
+
 // 게시판과 카테고리를 연결 (책·전시·건강은 카테고리 없음)
 export const BOARD_CATEGORY_MAP = {
   [BOARD_ID.residence]: RESIDENCE_CATEGORIES,
@@ -572,4 +656,8 @@ export const BOARD_CATEGORY_MAP = {
   [BOARD_ID.pet]: PET_CATEGORIES,
   [BOARD_ID.game]: GAME_CATEGORIES,
   [BOARD_ID.certification]: CERTIFICATION_CATEGORIES,
+  [BOARD_ID['meme-archive']]: MEME_ARCHIVE_CATEGORIES,
+  [BOARD_ID['contest-study']]: CONTEST_STUDY_CATEGORIES,
+  [BOARD_ID['part-time-job']]: PART_TIME_JOB_CATEGORIES,
+  [BOARD_ID['graduate-school']]: GRADUATE_SCHOOL_CATEGORIES,
 };
