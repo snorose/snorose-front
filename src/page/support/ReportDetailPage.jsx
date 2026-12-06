@@ -143,7 +143,6 @@ function ReportDetailLoader() {
       </PostLayout>
 
       <CommentListSuspense />
-      <CommentInput />
 
       <PostModalRenderer
         handleWithdrawReport={() => withdrawReport(reportId)}
