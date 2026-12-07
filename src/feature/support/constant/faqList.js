@@ -90,13 +90,16 @@ export const faqList = [
     ],
   },
   {
-    question: '이메일/학번을 변경하고 싶어요.',
+    question: '이메일, 학번 등 개인 정보를 변경하고 싶어요.',
     content: [
       {
-        title: `가입 당시 사용하신 이메일이 유효하지 않거나 존재하지 않는 경우,\n또는 학번 입력 오류로 아이디 찾기가 어려운 경우 아래 구글폼을 통해 변경 요청을 제출해 주세요.\n본인 확인이 완료되면, 이메일로 처리 결과를 안내드리겠습니다.`,
+        title: `가입 당시 사용하신 이메일이 유효하지 않거나 존재하지 않는 경우, 또는 학번 입력 오류로 아이디 찾기가 어려운 경우, 아래 링크의 가이드를 반드시 숙지한 뒤 문의 및 신고 게시판으로 개인정보 변경 요청 문의를 등록해 주세요.\n\n본인 확인이 완료되면, 해당 문의의 답글로 처리 결과를 안내드립니다.`,
       },
       {
-        title: `<구글폼> \n https://forms.gle/xwi7q47Dz59UNeEW7`,
+        title: `[수동 인증 가이드]\nhttps://app.notion.com/p/snorose/FAQ-3567ef0aa3bf81f8a8e2c1800e410300?source=copy_link#3567ef0aa3bf813bb011cb4cd026a5d6`,
+      },
+      {
+        title: `[문의 및 신고 게시판]\n\nhttps://www.snorose.com/inquiry/write`,
       },
     ],
   },
