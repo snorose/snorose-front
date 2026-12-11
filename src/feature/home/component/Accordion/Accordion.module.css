@@ -8,6 +8,7 @@
 
 .panelHeader {
   display: flex;
+  gap: 0.8rem;
   align-items: center;
   justify-content: space-between;
   padding: 1.3rem 1.4rem 1.3rem 2rem;
@@ -33,8 +34,10 @@
 }
 
 .panelHeader span {
+  min-width: 0;
   font: var(--text-headline-2-reg);
   color: var(--grey-4);
+  overflow-wrap: anywhere;
 }
 
 .opend .panelHeader {
@@ -48,6 +51,7 @@
 }
 
 .toggleIcon {
+  flex-shrink: 0;
   transition: 300ms transform ease;
 }
 
