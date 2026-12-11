@@ -7,7 +7,6 @@ export * from './event';
 export * from './examReview';
 export * from './like';
 export * from './login';
-export * from './notice';
 export * from './point';
 export * from './post';
 export * from './scrap';
