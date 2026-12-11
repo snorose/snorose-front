@@ -46,7 +46,10 @@ export default function NoticeListPage() {
             <Suspense
               fallback={<FetchLoading>공지글 불러오는 중...</FetchLoading>}
             >
-              <Fetcher boardId={currentBoard.id} textId={currentBoardTextId} />
+              <NoticeList
+                boardId={currentBoard.id}
+                textId={currentBoardTextId}
+              />
             </Suspense>
           </ErrorBoundary>
         )}
@@ -55,7 +58,7 @@ export default function NoticeListPage() {
   );
 }
 
-function Fetcher({ boardId, textId }: { boardId: number; textId: string }) {
+function NoticeList({ boardId, textId }: { boardId: number; textId: string }) {
   const navigate = useNavigate();
   const { userInfo } = useAuth();
 
