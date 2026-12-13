@@ -13,10 +13,11 @@ const DEMOTION_LABEL = new Map([
 ]);
 
 export default function MyInfo({ userInfo }) {
-  const roleId = userInfo?.userRoleId;
+  const roleId = Number(userInfo?.userRoleId);
+  const blacklistType = userInfo?.blacklistType?.trim().toUpperCase();
   const memberType =
     roleId === ROLE.blacklist
-      ? DEMOTION_LABEL.get(userInfo.blacklistType)
+      ? DEMOTION_LABEL.get(blacklistType)
       : ROLE_NAME[roleId];
 
   return (
