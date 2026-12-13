@@ -16,7 +16,7 @@ export default function MyInfo({ userInfo }) {
   const roleId = userInfo?.userRoleId;
   const memberType =
     roleId === ROLE.blacklist
-      ? (DEMOTION_LABEL.get(userInfo.blacklistType) ?? '강등')
+      ? DEMOTION_LABEL.get(userInfo.blacklistType)
       : ROLE_NAME[roleId];
 
   return (
@@ -26,8 +26,12 @@ export default function MyInfo({ userInfo }) {
         <div className={styles.studentId}>
           {userInfo?.studentNumber.slice(0, 2)}학번
         </div>
-        <span className={styles.middleDot} aria-hidden='true' />
-        <div className={styles.memberType}>{memberType}</div>
+        {memberType && (
+          <>
+            <span className={styles.middleDot} aria-hidden='true' />
+            <div className={styles.memberType}>{memberType}</div>
+          </>
+        )}
         {
           <Badge
             userRoleId={userInfo?.userRoleId}
