@@ -16,7 +16,6 @@ jest.mock('@/shared/component', () => ({ Badge: () => null }));
 
 test.each([
   [6, 'RELEGATION', '일반강등'],
-  ['6', 'relegation', '일반강등'],
   [6, 'BLACKLIST', '영구강등'],
   [2, null, '정회원'],
 ])(
