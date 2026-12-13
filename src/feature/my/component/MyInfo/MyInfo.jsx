@@ -3,11 +3,22 @@ import { Link } from 'react-router-dom';
 import { IconChevronRight, IconPointCircle } from '@snorose/icons';
 
 import { Badge } from '@/shared/component';
-import { ROLE_NAME } from '@/shared/constant';
+import { ROLE, ROLE_NAME } from '@/shared/constant';
 
 import styles from './MyInfo.module.css';
 
+const DEMOTION_LABEL = new Map([
+  ['RELEGATION', '일반강등'],
+  ['BLACKLIST', '영구강등'],
+]);
+
 export default function MyInfo({ userInfo }) {
+  const roleId = userInfo?.userRoleId;
+  const memberType =
+    roleId === ROLE.blacklist
+      ? (DEMOTION_LABEL.get(userInfo.blacklistType) ?? '강등')
+      : ROLE_NAME[roleId];
+
   return (
     <div className={styles.myInfo}>
       <div className={styles.name}>{userInfo?.nickname}</div>
@@ -16,9 +27,7 @@ export default function MyInfo({ userInfo }) {
           {userInfo?.studentNumber.slice(0, 2)}학번
         </div>
         <span className={styles.middleDot} aria-hidden='true' />
-        <div className={styles.memberType}>
-          {ROLE_NAME[userInfo?.userRoleId]}
-        </div>
+        <div className={styles.memberType}>{memberType}</div>
         {
           <Badge
             userRoleId={userInfo?.userRoleId}
