@@ -26,26 +26,26 @@ export default function AdSlot({ page }: { page: string }) {
 
 function AdContent({ page }: { page: string }) {
   const { data: banner } = useBannerByPage(page);
+  const gaEventParams = {
+    bannerId: banner.bannerId,
+    bannerName: banner.bannerName,
+    placement: banner.placement,
+    position: banner.displayOrder,
+  };
 
   return (
     <GAClickTracker
       key={banner.bannerId}
       data={{
         event: 'banner_click',
-        bannerId: banner.bannerId,
-        bannerName: banner.bannerName,
-        placement: banner.placement,
-        position: banner.displayOrder,
+        ...gaEventParams,
       }}
     >
       <GAImpressionTracker
         impressionTime={1000}
         data={{
           event: 'banner_impression',
-          bannerId: banner.bannerId,
-          bannerName: banner.bannerName,
-          placement: banner.placement,
-          position: banner.displayOrder,
+          ...gaEventParams,
         }}
       >
         <Link to={banner.redirectUrl}>

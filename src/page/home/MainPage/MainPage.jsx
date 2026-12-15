@@ -103,25 +103,26 @@ function HomeBanners() {
       className={styles.banner}
       items={items}
       renderItem={({ bannerType, imageUrl, redirectUrl, ...props }) => {
+        const gaEventParams = {
+          bannerId: props.banner,
+          bannerName: props.bannerName,
+          placement: props.placement,
+          position: props.displayOrder,
+        };
+
         if (bannerType.toUpperCase() === 'AD') {
           return (
             <GAClickTracker
               data={{
                 event: 'banner_click',
-                bannerId: props.banner,
-                bannerName: props.bannerName,
-                placement: props.placement,
-                position: props.displayOrder,
+                ...gaEventParams,
               }}
             >
               <GAImpressionTracker
                 impressionTime={3000}
                 data={{
                   event: 'banner_impression',
-                  bannerId: props.banner,
-                  bannerName: props.bannerName,
-                  placement: props.placement,
-                  position: props.displayOrder,
+                  ...gaEventParams,
                 }}
               >
                 <Slide src={imageUrl} redirectUrl={redirectUrl} alt='banner' />
