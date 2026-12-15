@@ -154,13 +154,19 @@ function NotificationList({ category }) {
       {notifications.map((item) => {
         if (item.isAd) {
           return (
-            <GAClickTracker>
+            <GAClickTracker
+              key={item.id}
+              event='notification_impression'
+              campaignId={item.campaignId}
+              adId={item.adId}
+              landingType={item.isExternal ? 'external_url' : 'internal_page'}
+              notificationId={item.id}
+            >
               <GAImpressionTracker
-                key={item.id}
                 impressionTime={1000}
                 event='notification_impression'
-                campaign_id={item.campaignId}
-                ad_id={item.adId}
+                campaignId={item.campaignId}
+                adId={item.adId}
               >
                 <NotificationItem
                   {...item}
