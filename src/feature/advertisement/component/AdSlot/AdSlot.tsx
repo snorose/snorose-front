@@ -4,7 +4,10 @@ import { Link } from 'react-router-dom';
 
 import { ShimmerEffect } from '@/shared/component';
 
-import { BannerGA } from '@/feature/advertisement/component';
+import {
+  GAClickTracker,
+  GAImpressionTracker,
+} from '@/feature/advertisement/component';
 import { useBannerByPage } from '@/feature/advertisement/hook';
 
 import defaultBanner from '@/assets/images/bannerError.svg';
@@ -25,11 +28,31 @@ function AdContent({ page }: { page: string }) {
   const { data: banner } = useBannerByPage(page);
 
   return (
-    <BannerGA key={banner.bannerId} {...banner} impressionTime={1000}>
-      <Link to={banner.redirectUrl}>
-        <Banner imageUrl={banner.imageUrl} alt={banner.bannerName} />
-      </Link>
-    </BannerGA>
+    <GAClickTracker
+      key={banner.bannerId}
+      data={{
+        event: 'banner_click',
+        bannerId: banner.bannerId,
+        bannerName: banner.bannerName,
+        placement: banner.placement,
+        position: banner.displayOrder,
+      }}
+    >
+      <GAImpressionTracker
+        impressionTime={1000}
+        data={{
+          event: 'banner_impression',
+          bannerId: banner.bannerId,
+          bannerName: banner.bannerName,
+          placement: banner.placement,
+          position: banner.displayOrder,
+        }}
+      >
+        <Link to={banner.redirectUrl}>
+          <Banner imageUrl={banner.imageUrl} alt={banner.bannerName} />
+        </Link>
+      </GAImpressionTracker>
+    </GAClickTracker>
   );
 }
 

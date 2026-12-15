@@ -157,7 +157,7 @@ function NotificationList({ category }) {
             <GAClickTracker
               key={item.id}
               data={{
-                event: 'notification_impression',
+                event: 'notification_click',
                 campaignId: item.campaignId,
                 adId: item.adId,
                 landingType: item.isExternal ? 'external_url' : 'internal_page',
