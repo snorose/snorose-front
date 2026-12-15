@@ -1,3 +1,28 @@
+// 백엔드 수집 경로(Measurement Protocol 호출은 백엔드가 담당)
+const PUSH_ANALYTICS_ENDPOINT = '/v1/analytics/push';
+
+function trackEvent(eventName, payload = {}) {
+  return fetch(PUSH_ANALYTICS_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ event: eventName, payload }),
+  });
+}
+
+function sendPushReceived(payload = {}) {
+  return trackEvent('push_received', payload);
+}
+
+function sendPushClick(payload = {}) {
+  return trackEvent('push_click', payload);
+}
+
+// 수신 시점: OS 표시 성공 여부와 관계없이 서비스워커가 push를 받은 경우
+self.addEventListener('push', (event) => {
+  event.waitUntil(sendPushReceived().catch(() => undefined));
+});
+
 // 1. notificationclick을 Firebase보다 먼저 등록
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
