@@ -15,17 +15,16 @@ export type GAEventParams =
     }
   | {
       event: 'notification_click';
-      campaignId: string;
-      adId: number;
-      landingType: 'internal_page' | 'external_url';
       notificationId: number;
+      adId: number;
+      campaignId: string;
+      landingType: 'internal_page' | 'external_url';
     }
   | {
       event: 'notification_impression';
-      campaignId: string;
-      adId: number;
-      landingType: 'internal_page' | 'external_url';
       notificationId: number;
+      adId: number;
+      campaignId: string;
     };
 
 export function trackEvent(data: GAEventParams) {
