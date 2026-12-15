@@ -33,7 +33,7 @@ export function toNotificationItem({
     isExternal: Boolean(isExternal),
     category: normalizedCategory,
     categoryLabel: category[normalizedCategory] || '기타',
-    isAd: typeof campaignId === 'string' && typeof adId === 'number',
+    isAd: typeof adId === 'number',
     campaignId,
     adId,
   };
