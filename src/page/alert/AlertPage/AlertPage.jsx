@@ -23,7 +23,10 @@ import {
 import { QUERY_KEY } from '@/shared/constant';
 import useCategorySearchParam from '@/shared/hook/use-category-search-param.hook';
 
-import { GAImpressionTracker } from '@/feature/advertisement/component';
+import {
+  GAClickTracker,
+  GAImpressionTracker,
+} from '@/feature/advertisement/component';
 import { NotificationItem } from '@/feature/alert/component';
 import { CATEGORY } from '@/feature/alert/constant';
 import {
@@ -151,19 +154,21 @@ function NotificationList({ category }) {
       {notifications.map((item) => {
         if (item.isAd) {
           return (
-            <GAImpressionTracker
-              key={item.id}
-              impressionTime={1000}
-              event='notification_impression'
-              campaign_id={item.campaignId}
-              ad_id={item.adId}
-            >
-              <NotificationItem
-                {...item}
-                category={item.categoryLabel}
-                onClick={() => read(item)}
-              />
-            </GAImpressionTracker>
+            <GAClickTracker>
+              <GAImpressionTracker
+                key={item.id}
+                impressionTime={1000}
+                event='notification_impression'
+                campaign_id={item.campaignId}
+                ad_id={item.adId}
+              >
+                <NotificationItem
+                  {...item}
+                  category={item.categoryLabel}
+                  onClick={() => read(item)}
+                />
+              </GAImpressionTracker>
+            </GAClickTracker>
           );
         }
 
