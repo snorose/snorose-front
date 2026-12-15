@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export default function useBannerImpression(
+export default function useImpressionObserver(
   targetRef: React.RefObject<Element | null>,
   onImpression: () => void,
   impressionTime = 3000
