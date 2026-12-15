@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 
 import { useImpressionObserver } from '@/feature/advertisement/hook';
-import { trackImpression } from '@/feature/advertisement/lib';
+import { trackEvent } from '@/feature/advertisement/lib';
 
 export default function BannerGA({
   bannerId,
@@ -21,7 +21,7 @@ export default function BannerGA({
   const ref = useRef<HTMLDivElement>(null);
 
   const handleImpression = useCallback(() => {
-    trackImpression({
+    trackEvent({
       event: 'banner_impression',
       bannerId,
       bannerName,
