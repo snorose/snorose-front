@@ -2,6 +2,12 @@ import { DateTime } from '@/shared/lib';
 
 import { CATEGORY } from '@/feature/alert/constant';
 
+const category = {
+  ...CATEGORY,
+  REPORT: '신고',
+  INQUIRY: '문의',
+};
+
 export function toNotificationItem({
   id,
   title,
@@ -11,6 +17,8 @@ export function toNotificationItem({
   url,
   isExternal = false,
   filter,
+  campaignId,
+  adId,
 }) {
   const normalizedCategory =
     typeof filter === 'string' ? filter.toUpperCase() : 'ETC';
@@ -24,6 +32,9 @@ export function toNotificationItem({
     url: typeof url === 'string' ? url.trim() : '',
     isExternal: Boolean(isExternal),
     category: normalizedCategory,
-    categoryLabel: CATEGORY[normalizedCategory] || '기타',
+    categoryLabel: category[normalizedCategory] || '기타',
+    isAd: typeof campaignId === 'string' && typeof adId === 'number',
+    campaignId,
+    adId,
   };
 }

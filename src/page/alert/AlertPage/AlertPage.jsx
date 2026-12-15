@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import {
   IconGear,
@@ -23,6 +23,7 @@ import {
 import { QUERY_KEY } from '@/shared/constant';
 import useCategorySearchParam from '@/shared/hook/use-category-search-param.hook';
 
+import { GAImpressionTracker } from '@/feature/advertisement/component';
 import { NotificationItem } from '@/feature/alert/component';
 import { CATEGORY } from '@/feature/alert/constant';
 import {
@@ -32,8 +33,6 @@ import {
 import { openNotificationUrl } from '@/feature/alert/lib/openNotificationUrl';
 
 import style from './AlertPage.module.css';
-
-const SUPPORT_CATEGORY = { REPORT: '신고', INQUIRY: '문의' };
 
 export default function AlertPage() {
   const navigate = useNavigate();
@@ -149,14 +148,34 @@ function NotificationList({ category }) {
 
   return (
     <div className={style.notificationList}>
-      {notifications.map((item) => (
-        <NotificationItem
-          key={item.id}
-          {...item}
-          category={SUPPORT_CATEGORY[item.category] ?? CATEGORY[item.category]}
-          onClick={() => read(item)}
-        />
-      ))}
+      {notifications.map((item) => {
+        if (item.isAd) {
+          return (
+            <GAImpressionTracker
+              key={item.id}
+              impressionTime={1000}
+              event='notification_impression'
+              campaign_id={item.campaignId}
+              ad_id={item.adId}
+            >
+              <NotificationItem
+                {...item}
+                category={item.categoryLabel}
+                onClick={() => read(item)}
+              />
+            </GAImpressionTracker>
+          );
+        }
+
+        return (
+          <NotificationItem
+            key={item.id}
+            {...item}
+            category={item.categoryLabel}
+            onClick={() => read(item)}
+          />
+        );
+      })}
     </div>
   );
 }
