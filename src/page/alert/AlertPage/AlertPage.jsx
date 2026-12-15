@@ -156,17 +156,21 @@ function NotificationList({ category }) {
           return (
             <GAClickTracker
               key={item.id}
-              event='notification_impression'
-              campaignId={item.campaignId}
-              adId={item.adId}
-              landingType={item.isExternal ? 'external_url' : 'internal_page'}
-              notificationId={item.id}
+              data={{
+                event: 'notification_impression',
+                campaignId: item.campaignId,
+                adId: item.adId,
+                landingType: item.isExternal ? 'external_url' : 'internal_page',
+                notificationId: item.id,
+              }}
             >
               <GAImpressionTracker
                 impressionTime={1000}
-                event='notification_impression'
-                campaignId={item.campaignId}
-                adId={item.adId}
+                data={{
+                  event: 'notification_impression',
+                  campaignId: item.campaignId,
+                  adId: item.adId,
+                }}
               >
                 <NotificationItem
                   {...item}

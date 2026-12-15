@@ -1,10 +1,11 @@
 import { GAEventParams, trackEvent } from '@/feature/advertisement/lib';
 
 export default function GAClickTracker({
+  data,
   children,
-  ...props
-}: GAEventParams & {
+}: {
+  data: GAEventParams;
   children: React.ReactNode;
 }) {
-  return <div onClick={() => trackEvent({ ...props })}>{children}</div>;
+  return <div onClick={() => trackEvent({ ...data })}>{children}</div>;
 }
