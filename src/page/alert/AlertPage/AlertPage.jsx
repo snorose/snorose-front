@@ -152,27 +152,25 @@ function NotificationList({ category }) {
   return (
     <div className={style.notificationList}>
       {notifications.map((item) => {
-        const gaEventParams = {
-          campaignId: item.campaignId,
-          adId: item.adId,
-          landingType: item.isExternal ? 'external_url' : 'internal_page',
-          notificationId: item.id,
-        };
-
         if (item.isAd) {
           return (
             <GAClickTracker
               key={item.id}
               data={{
                 event: 'notification_click',
-                ...gaEventParams,
+                notificationId: item.id,
+                adId: item.adId,
+                campaignId: item.campaignId,
+                landingType: item.isExternal ? 'external_url' : 'internal_page',
               }}
             >
               <GAImpressionTracker
                 impressionTime={1000}
                 data={{
                   event: 'notification_impression',
-                  ...gaEventParams,
+                  notificationId: item.id,
+                  adId: item.adId,
+                  campaignId: item.campaignId,
                 }}
               >
                 <NotificationItem
