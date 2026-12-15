@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 
-import { useBannerImpression } from '@/feature/advertisement/hook';
+import { useImpressionObserver } from '@/feature/advertisement/hook';
 import { trackImpression } from '@/feature/advertisement/lib';
 
 export default function BannerGA({
@@ -30,7 +30,7 @@ export default function BannerGA({
     });
   }, [bannerId, bannerName, placement, displayOrder]);
 
-  useBannerImpression(ref, handleImpression, impressionTime);
+  useImpressionObserver(ref, handleImpression, impressionTime);
 
   return (
     <div
