@@ -14,7 +14,10 @@ import {
 import { NEW_ROUTES } from '@/shared/constant';
 import { useAuth } from '@/shared/hook';
 
-import { BannerGA } from '@/feature/advertisement/component';
+import {
+  GAClickTracker,
+  GAImpressionTracker,
+} from '@/feature/advertisement/component';
 import {
   HomeBesookt,
   HomeBesooktErrorFallback,
@@ -102,9 +105,28 @@ function HomeBanners() {
       renderItem={({ bannerType, imageUrl, redirectUrl, ...props }) => {
         if (bannerType.toUpperCase() === 'AD') {
           return (
-            <BannerGA {...props}>
-              <Slide src={imageUrl} redirectUrl={redirectUrl} alt='banner' />
-            </BannerGA>
+            <GAClickTracker
+              data={{
+                event: 'banner_click',
+                bannerId: props.banner,
+                bannerName: props.bannerName,
+                placement: props.placement,
+                position: props.displayOrder,
+              }}
+            >
+              <GAImpressionTracker
+                impressionTime={3000}
+                data={{
+                  event: 'banner_impression',
+                  bannerId: props.banner,
+                  bannerName: props.bannerName,
+                  placement: props.placement,
+                  position: props.displayOrder,
+                }}
+              >
+                <Slide src={imageUrl} redirectUrl={redirectUrl} alt='banner' />
+              </GAImpressionTracker>
+            </GAClickTracker>
           );
         }
 
