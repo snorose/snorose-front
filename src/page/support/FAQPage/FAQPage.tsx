@@ -12,6 +12,7 @@ import {
   ServerErrorFallback,
 } from '@/shared/component';
 import useCategorySearchParam from '@/shared/hook/use-category-search-param.hook';
+import { linkifyHtml, renderTextWithLinks } from '@/shared/lib/hyperlink';
 
 import { getCommerceErrorCode } from '@/feature/commerce/utils/commerceRules';
 import useFAQ from '@/feature/support/hook/useFAQ';
@@ -74,7 +75,9 @@ function FAQs({ currentCategory }: { currentCategory: string }) {
       {faqList.map((faq) => (
         <Accordion.Item key={faq.faqId}>
           <Accordion.Header>{faq.question}</Accordion.Header>
-          <Accordion.Content>{faq.answer}</Accordion.Content>
+          <Accordion.Content>
+            {renderTextWithLinks(faq.answer)}
+          </Accordion.Content>
         </Accordion.Item>
       ))}
     </Accordion>
