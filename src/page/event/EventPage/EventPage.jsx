@@ -18,7 +18,6 @@ import {
 import { useQuery } from '@tanstack/react-query';
 
 import {
-  AttachmentSwiper,
   BackAppBar,
   Badge,
   FetchLoading,
@@ -31,9 +30,10 @@ import { useModalReset } from '@/shared/hook/useBlocker';
 import { DateTime, getBoard } from '@/shared/lib';
 
 import {
+  AttachmentSwiper,
   FullScreenAttachment,
-  PostModalRenderer,
-} from '@/feature/board/component';
+} from '@/feature/attachment/component';
+import { PostModalRenderer } from '@/feature/board/component';
 import { useDeletePostHandler } from '@/feature/board/hook/useDeletePostHandler';
 import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { useCommentContext } from '@/feature/comment/context';
@@ -59,7 +59,7 @@ export default function EventPage() {
   const currentBoard = getBoard(pathname.split('/')[2]);
   const { userInfo } = useAuth();
 
-  const { modal, setModal } = useContext(ModalContext);
+  const { setModal } = useContext(ModalContext);
 
   // 페이지 언마운트 시 모달 상태 초기화
   useModalReset();
@@ -347,7 +347,6 @@ export default function EventPage() {
       />
 
       <PostModalRenderer
-        modal={modal}
         handleEdit={handleEdit}
         handleDelete={handleDelete}
         handleShare={handleShare}

@@ -15,13 +15,15 @@ import {
 
 import {
   AppBar,
+  CategoryTab,
   FetchLoading,
   NewButton,
   ServerErrorFallback,
 } from '@/shared/component';
 import { QUERY_KEY } from '@/shared/constant';
+import useCategorySearchParam from '@/shared/hook/use-category-search-param.hook';
 
-import { CategoryTab, NotificationItem } from '@/feature/alert/component';
+import { NotificationItem } from '@/feature/alert/component';
 import { CATEGORY } from '@/feature/alert/constant';
 import {
   useNotification,
@@ -36,22 +38,7 @@ const SUPPORT_CATEGORY = { REPORT: '신고', INQUIRY: '문의' };
 export default function AlertPage() {
   const navigate = useNavigate();
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeCategory = searchParams.get('category') ?? 'ALL';
-
-  const updateCategory = (category) => {
-    setSearchParams((prev) => {
-      const newParams = new URLSearchParams(prev);
-
-      if (category === 'ALL') {
-        newParams.delete('category');
-      } else {
-        newParams.set('category', category);
-      }
-
-      return newParams;
-    });
-  };
+  const { currentCategory, setCategory } = useCategorySearchParam('ALL');
 
   return (
     <div className={style.container}>
@@ -72,18 +59,19 @@ export default function AlertPage() {
         </div>
       </div>
 
-      <div className={style.categoryTabs}>
+      <CategoryTab
+        label='알림 카테고리'
+        currentCategory={currentCategory}
+        onValueChange={(category) => setCategory(category)}
+      >
         {Object.entries(CATEGORY).map(([key, value]) => (
-          <CategoryTab
-            key={key}
-            label={value}
-            isSelected={key === activeCategory}
-            onClick={() => updateCategory(key)}
-          />
+          <CategoryTab.Item key={key} category={key}>
+            {value}
+          </CategoryTab.Item>
         ))}
-      </div>
+      </CategoryTab>
 
-      <AllReadButton activeCategory={activeCategory} />
+      <AllReadButton activeCategory={currentCategory} />
 
       <QueryErrorResetBoundary>
         {({ reset }) => (
@@ -94,7 +82,7 @@ export default function AlertPage() {
             )}
           >
             <Suspense fallback={<FetchLoading />}>
-              <NotificationList category={activeCategory} />
+              <NotificationList category={currentCategory} />
             </Suspense>
           </ErrorBoundary>
         )}
