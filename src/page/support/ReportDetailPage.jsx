@@ -1,12 +1,8 @@
-import { Suspense, useContext } from 'react';
+import { Suspense, useContext, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
-import {
-  useMutation,
-  useQueryClient,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { IconArrowUpRight, IconEllipsis } from '@snorose/icons';
 
 import {
   BackAppBar,
@@ -15,15 +11,22 @@ import {
   NoticeModal,
   ServerErrorFallback,
 } from '@/shared/component';
-import { NOTICE_MODAL_TEXT, QUERY_KEY, TOAST } from '@/shared/constant';
+import { NOTICE_MODAL_TEXT } from '@/shared/constant';
 import { ModalContext } from '@/shared/context/ModalContext';
-import { useToast } from '@/shared/hook';
+import { useModalReset } from '@/shared/hook';
+import { getBoardTextId } from '@/shared/lib';
 
-import { MeatBallIcon, PostActionBar } from '@/feature/board/component';
-import { PostDetailView } from '@/feature/board/ui';
-import { CommentInputContainer } from '@/feature/comment/component';
-import { deleteReport, readReport } from '@/feature/support/api';
+import {
+  AttachmentSwiper,
+  FullScreenAttachment,
+} from '@/feature/attachment/component';
+import { Content, PostModalRenderer } from '@/feature/board/component';
+import { CommentActionButton } from '@/feature/board/component/PostActionBar/PostActionBar';
+import PostLayout from '@/feature/board/PostLayout/PostLayout';
+import { CommentInput, CommentListSuspense } from '@/feature/comment/component';
 import { REPORT_STATUS_MAP } from '@/feature/support/constant';
+import useReportDetail from '@/feature/support/hook/useReportDetail';
+import useWithdrawReport from '@/feature/support/hook/useWithdrawReport';
 
 export default function ReportDetailPage() {
   return (
@@ -36,62 +39,115 @@ export default function ReportDetailPage() {
 }
 
 function ReportDetailLoader() {
-  const navigate = useNavigate();
   const { postId: postIdParam } = useParams();
-  const postId = Number(postIdParam);
+  const reportId = Number(postIdParam);
 
-  const queryClient = useQueryClient();
+  const { data } = useReportDetail(reportId);
+  const { mutate: withdrawReport } = useWithdrawReport();
 
   const { setModal } = useContext(ModalContext);
-  const { toast } = useToast();
+  const [clickedImageIndex, setClickedImageIndex] = useState(0);
 
-  const { data } = useSuspenseQuery({
-    queryKey: QUERY_KEY.post(postId),
-    queryFn: () => readReport(postId),
-    staleTime: 1000 * 60 * 5,
-  });
-
-  const { mutate: deleteReportMutate } = useMutation({
-    mutationFn: () => deleteReport(postId),
-    onSuccess: () => {
-      toast.success(TOAST.REPORT.delete);
-      queryClient.removeQueries(QUERY_KEY.post(postId));
-      navigate(-1);
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
+  const hasLink = Boolean(data.targetBoardId && data.targetPostId);
+  const boardName = hasLink ? getBoardTextId(data.targetBoardId) : '';
+  const link = `/board/${boardName}/post/${data.targetPostId}`;
 
   const onMenuOpen = () => {
-    const id = data.isWriter ? 'my-post-more-options' : 'post-more-options';
-
     setModal({
-      id,
+      id: 'my-report-more-options',
       type: null,
     });
   };
 
+  useModalReset();
+
   return (
-    <PostDetailView
-      data={data}
-      deletePost={deleteReportMutate}
-      PostActionBar={
-        <PostActionBar>
-          <PostActionBar.Comment {...data} />
-        </PostActionBar>
-      }
-      CommentInputContainer={CommentInputContainer}
-      Chip={
-        <Chip
-          name={REPORT_STATUS_MAP[data.status].label}
-          variant={REPORT_STATUS_MAP[data.status].variant}
+    <div>
+      {clickedImageIndex === 0 ? (
+        <BackAppBar backgroundColor={'#fbfdff'} />
+      ) : (
+        <FullScreenAttachment
+          attachmentUrls={data.attachments}
+          clickedImageIndex={clickedImageIndex}
+          setClickedImageIndex={setClickedImageIndex}
         />
-      }
-      Actions={
-        data.status === 'PENDING' && <MeatBallIcon onClick={onMenuOpen} />
-      }
-    />
+      )}
+
+      <PostLayout>
+        <PostLayout.Header>
+          <PostLayout.Meta {...data}>
+            <Chip name='신고' variant='grey' />
+            <Chip
+              name={REPORT_STATUS_MAP[data.status].label}
+              variant={REPORT_STATUS_MAP[data.status].variant}
+            />
+          </PostLayout.Meta>
+
+          <PostLayout.ActionGroup>
+            {data.status === 'PENDING' && (
+              <IconEllipsis
+                onClick={onMenuOpen}
+                width={24}
+                height={24}
+                color='var(--grey-3-1)'
+              />
+            )}
+          </PostLayout.ActionGroup>
+        </PostLayout.Header>
+
+        <PostLayout.Body>
+          <PostLayout.Title title={data.title} />
+          <Content content={data.content} />
+
+          {data.attachments.length > 0 && (
+            <AttachmentSwiper
+              attachments={data.attachments}
+              setClickedImageIndex={setClickedImageIndex}
+            />
+          )}
+
+          {hasLink && (
+            <Link to={link}>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  padding: '1rem 1.4rem',
+                  border: '1px solid var(--grey-3-1)',
+                  borderRadius: '0.5rem',
+                  marginBottom: '1rem',
+                }}
+              >
+                <span
+                  style={{
+                    font: 'var(--text-body-2-reg)',
+                    color: 'var(--grey-4)',
+                  }}
+                >
+                  신고대상 확인하기
+                </span>
+                <IconArrowUpRight
+                  width={16}
+                  height={16}
+                  color='var(--grey-4)'
+                />
+              </div>
+            </Link>
+          )}
+        </PostLayout.Body>
+
+        <PostLayout.Footer>
+          <CommentActionButton {...data} />
+        </PostLayout.Footer>
+      </PostLayout>
+
+      <CommentListSuspense />
+
+      <PostModalRenderer
+        handleWithdrawReport={() => withdrawReport(reportId)}
+      />
+    </div>
   );
 }
 

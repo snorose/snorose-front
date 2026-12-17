@@ -63,6 +63,18 @@ const MY_POST_MORE_OPTION_LIST = [
   },
 ];
 
+const MY_REPORT_MORE_OPTION_LIST = [
+  {
+    modalId: 'confirm-report-withdraw',
+    iconId: 'trash',
+    label: '철회하기',
+    width: 24,
+    height: 24,
+    icon: IconTrashcanFill,
+    color: 'var(--pink-2)',
+  },
+];
+
 const EXAM_REVIEW_MORE_OPTION_LIST = [
   {
     modalId: null,
@@ -222,14 +234,14 @@ const CONFIRM_MODAL = {
   },
   REPORT_CREATE: {
     title: '신고를 완료할까요?',
-    description: `관리자 답변이 등록되면\n수정 및 삭제가 불가능해요`,
+    description: `관리자 답변이 등록되면\n철회가 불가능해요`,
     confirmText: '완료',
     cancelText: '취소',
   },
-  REPORT_UPDATE: {
-    title: '신고 수정을 완료할까요?',
-    description: `관리자 답변이 등록되면\n수정 및 삭제가 불가능해요`,
-    confirmText: '완료',
+  REPORT_WITHDRAW: {
+    title: '신고를 철회할까요?',
+    description: null,
+    confirmText: '철회',
     cancelText: '취소',
   },
 
@@ -316,6 +328,7 @@ const ATTACHMENT_MODAL = {
 export const MORE_OPTION_MODAL_TEXT = {
   POST_MORE_OPTION_LIST,
   MY_POST_MORE_OPTION_LIST,
+  MY_REPORT_MORE_OPTION_LIST,
   EXAM_REVIEW_MORE_OPTION_LIST,
   MY_EXAM_REVIEW_MORE_OPTION_LIST,
   COMMENT_MORE_OPTION_LIST,

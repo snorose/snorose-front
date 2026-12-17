@@ -1,41 +1,49 @@
 import { Attachment } from '@/feature/attachment/types';
 
-export type InquiryDTO = {
-  group: 'INQUIRY';
-  postId: number;
+export type InquiryReadResponse = {
+  inquiryId: number;
   userRoleId: number;
-  isWriter: boolean;
+  isWriter: false;
   encryptedUserId: string;
   userDisplay: string;
   title: string;
-  link: string;
   content: string;
-  inquiryCategory:
+  category: string;
+  group: 'INQUIRY';
+  subGroup:
     | 'EXAM_REVIEW_INQUIRY'
     | 'EVENT_INQUIRY'
     | 'NOTICE_INQUIRY'
     | 'ETC_INQUIRY';
-  status: 'PENDING' | 'COMPLETED';
+  status: 'PENDING' | 'HOLD' | 'COMPLETED';
   commentCount: number;
   createdAt: string;
   updatedAt: string | null;
-  isNotice: boolean;
   isEdited: boolean;
   isWriterWithdrawn: boolean;
   attachments: Attachment[];
 };
 
-export type ReportDTO = {
-  postId: number;
+export type ReportReadResponse = {
+  reportId: number;
   userRoleId: number;
   isWriter: boolean;
   encryptedUserId: string;
   userDisplay: string;
   title: string;
   content: string;
-  reportType: 'POST' | 'COMMENT' | 'EXAM' | 'USER';
-  inquiryCategory: string;
-  status: 'PENDING' | 'COMPLETED';
+  category: string;
+  group: 'REPORT';
+  subGroup:
+    | 'POST_REPORT'
+    | 'EXAM_REVIEW_REPORT'
+    | 'COMMENT_REPORT'
+    | 'USER_REPORT';
+  reportCause: string;
+  status: 'PENDING' | 'COMPLETED' | 'WITHDRAWN';
+  target: string;
+  targetPostId: number;
+  targetBoardId: number;
   commentCount: number;
   createdAt: string;
   updatedAt: string | null;
