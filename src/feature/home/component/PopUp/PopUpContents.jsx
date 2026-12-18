@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 
-import geminiBanner from '@/assets/banners/gemini-banner.png';
-
 import calendarImage from './calendar.png';
-import eventImage from './event.png';
 import newBoard from './newBoard.png';
 import styles from './PopUpContents.module.css';
+import recruitmentImage from './recruiting.png';
 
 /**
  * @typedef {Object} PopupLink
  * @property {string} title - 링크 텍스트
  * @property {string} url - 링크 URL
+ * @property {string} [prefix] - 링크 앞 문구
+ * @property {string} [suffix] - 링크 뒤 문구
  * @property {boolean} [isExternal=false] - 외부 링크 여부 (true면 새 탭, false면 SPA 내부 이동)
  */
 
@@ -25,47 +25,40 @@ import styles from './PopUpContents.module.css';
  * @property {string} endDate - 종료 날짜 (YYYY-MM-DD)
  */
 
+const RECRUITMENT_CONTENT = {
+  image: recruitmentImage,
+  contentList: [
+    '모집 일정: (서류제출) 12.14~12.28',
+    '지원자격: 스노로즈 정회원인 숙명인',
+  ],
+  link: [
+    {
+      prefix: '문의: ',
+      title: '문의 및 신고 게시판',
+      url: '/inquiry/write',
+    },
+    {
+      prefix: '자세한 내용은 ',
+      title: '관련 공지',
+      url: '/board/notice/post/1940123',
+      suffix: '를 참고해주시길 바랍니다.',
+    },
+  ],
+};
+
 /** @type {PopupContent[]} */
 const POPUP_CONTENTS = [
   {
-    title: '❄️ [모집] 2027 스노로즈 백엔드 파트장 모집 ❄️',
-    description:
-      '숙명인을 위한 커뮤니티, 스노로즈에서 백엔드 파트장을 모집합니다!',
-    contentList: ['지원 마감: 11/18(수) 23:59'],
-    link: [
-      {
-        title: '백엔드 파트장 모집 공고 확인하기',
-        url: 'https://snorose.notion.site/2027-40d7ef0aa3bf805b8f57e299578a4937',
-        isExternal: true,
-      },
-      {
-        title: '백엔드 파트장 지원하기 (구글폼)',
-        url: 'https://forms.gle/ubEwuYxKv5FNsTtj8',
-        isExternal: true,
-      },
-    ],
-    startDate: '2026-11-04',
-    endDate: '2026-11-17',
+    ...RECRUITMENT_CONTENT,
+    title: '2027년 스노로즈 신입 리자 모집',
+    startDate: '2026-12-14',
+    endDate: '2026-12-27',
   },
   {
-    title: '‼️D-day‼️ 2027 스노로즈 백엔드 파트장 모집 ❄️',
-    description:
-      '숙명인을 위한 커뮤니티, 스노로즈에서 백엔드 파트장을 모집합니다!',
-    contentList: ['지원 마감: 11/18(수) 23:59'],
-    link: [
-      {
-        title: '백엔드 파트장 모집 공고 확인하기',
-        url: 'https://snorose.notion.site/2027-40d7ef0aa3bf805b8f57e299578a4937',
-        isExternal: true,
-      },
-      {
-        title: '백엔드 파트장 지원하기 (구글폼)',
-        url: 'https://forms.gle/ubEwuYxKv5FNsTtj8',
-        isExternal: true,
-      },
-    ],
-    startDate: '2026-11-18',
-    endDate: '2026-11-18',
+    ...RECRUITMENT_CONTENT,
+    title: '‼️D-day‼️ 2027년 스노로즈 신입 리자 모집',
+    startDate: '2026-12-28',
+    endDate: '2026-12-28',
   },
   {
     title: '숙플레이스 및 주거 게시판 오픈 이벤트 안내',
@@ -159,12 +152,11 @@ export const PopUpContents = ({ filteredContents }) => {
               ))}
 
               {section.link?.map((link) => (
-                <li
-                  key={link.title}
-                  className={`${styles.popupSectionListItem} ${styles.popupSectionLink}`}
-                >
+                <li key={link.title} className={styles.popupSectionListItem}>
+                  {link.prefix}
                   {link.isExternal ? (
                     <a
+                      className={styles.popupSectionLink}
                       href={link.url}
                       target='_blank'
                       rel='noopener noreferrer'
@@ -172,8 +164,11 @@ export const PopUpContents = ({ filteredContents }) => {
                       {link.title}
                     </a>
                   ) : (
-                    <Link to={link.url}>{link.title}</Link>
+                    <Link className={styles.popupSectionLink} to={link.url}>
+                      {link.title}
+                    </Link>
                   )}
+                  {link.suffix}
                 </li>
               ))}
             </ul>
