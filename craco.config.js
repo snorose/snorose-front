@@ -1,5 +1,6 @@
 const path = require('path');
 const fs = require('node:fs');
+const express = require('express');
 const evalSourceMapMiddleware = require('react-dev-utils/evalSourceMapMiddleware');
 const noopServiceWorkerMiddleware = require('react-dev-utils/noopServiceWorkerMiddleware');
 const redirectServedPath = require('react-dev-utils/redirectServedPathMiddleware');
@@ -31,10 +32,21 @@ module.exports = {
           ? server
           : { type: 'https', options: server },
       setupMiddlewares(middlewares, server) {
-        server.app.use(evalSourceMapMiddleware(server));
+        // CRA's start script still calls close() on shutdown.
+        server.close = server.stopCallback.bind(server);
+
+        const beforeWebpack = [evalSourceMapMiddleware(server)];
         if (fs.existsSync(paths.proxySetup)) {
-          require(paths.proxySetup)(server.app);
+          const proxy = express.Router();
+          require(paths.proxySetup)(proxy);
+          beforeWebpack.push(proxy);
         }
+
+        // Keep the development server's host and origin checks first.
+        const webpackIndex = middlewares.findIndex(
+          (middleware) => middleware.name === 'webpack-dev-middleware'
+        );
+        middlewares.splice(webpackIndex, 0, ...beforeWebpack);
 
         // Preserve CRA's position after the built-in proxy and static handlers.
         middlewares.push(
