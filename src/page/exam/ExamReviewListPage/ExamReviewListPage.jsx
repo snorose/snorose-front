@@ -13,13 +13,14 @@ import {
 import { QUERY_KEY, ROLE, STALE_TIME } from '@/shared/constant';
 import { useAuth } from '@/shared/hook';
 
+import { getNoticeLine } from '@/feature/board/apis';
 import { EXAM_TYPES, SEMESTERS, YEARS } from '@/feature/exam/constant';
 import {
   Search,
   SearchExamReviewListSuspense,
 } from '@/feature/search/component';
 
-import { getNoticeLine, getReviewWritePeriodActive } from '@/apis';
+import { getReviewWritePeriodActive } from '@/apis';
 
 import styles from './ExamReviewListPage.module.css';
 

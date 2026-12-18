@@ -13,14 +13,13 @@ import { NEW_ROUTES, OFFICIAL_BOARD, QUERY_KEY, ROLE } from '@/shared/constant';
 import { useAuth, useBoard } from '@/shared/hook';
 import { BOARD_REGISTRY, getBoard } from '@/shared/lib';
 
+import { getNoticeLine } from '@/feature/board/apis';
 import { PostListSuspense } from '@/feature/board/component';
 import {
   getCategoryOptions,
   getPostYearOptions,
   POST_SORT_OPTIONS,
 } from '@/feature/board/constant';
-
-import { getNoticeLine } from '@/apis';
 
 import styles from './PostListPage.module.css';
 
