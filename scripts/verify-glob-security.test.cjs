@@ -100,3 +100,39 @@ test('Workbox still excludes source maps from its precache manifest', async () =
     rmSync(cwd, { recursive: true, force: true });
   }
 });
+
+test('legacy consumers share the compatibility API backed by patched glob', async () => {
+  const legacyGlob = require('glob');
+  const loadRimraf = from('@jest/core');
+  const loadLegacyGlob = createRequire(loadRimraf.resolve('rimraf'));
+  for (const consumer of [
+    'test-exclude',
+    'jest-config',
+    'jest-runtime',
+    '@jest/reporters',
+    'workbox-build',
+    'fork-ts-checker-webpack-plugin',
+  ]) {
+    assert.equal(from(consumer)('glob'), legacyGlob);
+  }
+  assert.equal(loadLegacyGlob('glob'), legacyGlob);
+  assert.equal(from('glob')('glob-modern/package.json').version, '14.0.9');
+
+  const parent = mkdtempSync(join(tmpdir(), 'snorose-legacy-glob-'));
+  const cwd = join(parent, 'files{a,b}');
+  mkdirSync(cwd);
+  writeFileSync(join(cwd, 'keep.js'), 'keep');
+  writeFileSync(join(cwd, 'skip.js'), 'skip');
+  const options = { cwd, root: cwd, ignore: ['/skip.js'] };
+  try {
+    assert.deepEqual(legacyGlob.sync('*.js', options), ['keep.js']);
+    const matches = await new Promise((resolve, reject) => {
+      legacyGlob('*.js', options, (error, files) =>
+        error ? reject(error) : resolve(files)
+      );
+    });
+    assert.deepEqual(matches, ['keep.js']);
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
+});
