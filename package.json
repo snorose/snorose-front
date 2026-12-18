@@ -110,6 +110,7 @@
     },
     "@svgr/webpack": "$@svgr/webpack",
     "body-parser": "1.20.9",
+    "launch-editor": "2.14.2",
     "qs": "6.16.2",
     "react-refresh": "0.11.0",
     "glob@>=9": "14.0.9",
