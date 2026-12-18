@@ -131,7 +131,9 @@
     "compression": "1.8.2",
     "on-headers": "1.1.0",
     "path-to-regexp@0.1.x": "0.1.13",
-    "uuid": "$uuid"
+    "uuid": "$uuid",
+    "http-proxy-agent@^4": "5.0.0",
+    "@tootallnate/once": "2.0.1"
   },
   "browserslist": {
     "production": [
