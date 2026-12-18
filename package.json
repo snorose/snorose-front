@@ -103,7 +103,7 @@
     "stylelint-config-recess-order": "^7.8.0",
     "stylelint-order": "^8.1.1",
     "typescript": "^4.9.5",
-    "webpack": "^5.97.1"
+    "webpack": "5.104.1"
   },
   "overrides": {
     "@firebase/firestore": {
@@ -139,7 +139,9 @@
     "rimraf@^6.1.3": {
       "glob": "14.0.9"
     },
-    "glob": "$glob"
+    "glob": "$glob",
+    "terser": "5.51.3",
+    "serialize-javascript": "7.1.3"
   },
   "browserslist": {
     "production": [
