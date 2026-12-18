@@ -1,4 +1,4 @@
-import { React, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { IconDownload } from '@snorose/icons';
 import { Keyboard, Pagination } from 'swiper/modules';
