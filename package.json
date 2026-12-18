@@ -111,9 +111,11 @@
     "@svgr/webpack": "$@svgr/webpack",
     "body-parser": "1.20.9",
     "launch-editor": "2.14.2",
+    "postcss": "8.5.28",
     "qs": "6.16.2",
     "react-refresh": "0.11.0",
     "glob@>=9": "14.0.9",
+    "resolve-url-loader": "5.0.0",
     "websocket-driver": "0.8.3"
   },
   "browserslist": {
