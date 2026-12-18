@@ -121,7 +121,8 @@
     "ws@^8": "8.23.0",
     "follow-redirects": "1.16.2",
     "css-what": "8.1.0",
-    "postcss-selector-parser@^6": "6.1.5"
+    "postcss-selector-parser@^6": "6.1.5",
+    "esbuild@0.24.2": "0.25.0"
   },
   "browserslist": {
     "production": [
