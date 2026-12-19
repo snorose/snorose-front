@@ -17,11 +17,12 @@ import { QUERY_KEY, ROLE, STALE_TIME } from '@/shared/constant';
 import { useAuth, useSuspenseInfiniteScroll } from '@/shared/hook';
 import { getBoard } from '@/shared/lib';
 
+import { getNoticeLine } from '@/feature/board/apis';
 import { PostBar, PostListErrorFallback } from '@/feature/board/component';
 import ProgressTab from '@/feature/event/component/ProgressTab/ProgressTab';
 import { PROGRESS } from '@/feature/event/constant';
 
-import { getEventPosts, getNoticeLine } from '@/apis';
+import { getEventPosts } from '@/apis';
 
 import styles from './EventListPage.module.css';
 

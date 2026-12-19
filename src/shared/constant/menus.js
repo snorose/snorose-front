@@ -112,6 +112,11 @@ export const SIDEBAR_MENUS = Object.freeze([
     items: [
       { to: '/board/sookplace', name: '숙플레이스' },
       { to: '/board/residence', name: '주거' },
+      {
+        to: '/board/small-group',
+        name: '소모임',
+        feature: FEATURE_FLAG.newBoard,
+      },
     ],
   },
   {
@@ -134,16 +139,8 @@ export const SIDEBAR_MENUS = Object.freeze([
       { to: '/board/finance', name: '금융' },
       { to: '/board/living', name: '리빙·소품' },
       { to: '/board/women-studies', name: '여성학' },
-      {
-        to: '/board/meme-archive',
-        name: '짤모음.zip',
-        feature: FEATURE_FLAG.newBoard,
-      },
-      {
-        to: '/board/queer-community',
-        name: '레숙비언',
-        feature: FEATURE_FLAG.newBoard,
-      },
+      { to: '/board/meme-archive', name: '짤모음.zip' },
+      { to: '/board/queer-community', name: '레숙비언' },
     ],
   },
   {
@@ -151,19 +148,27 @@ export const SIDEBAR_MENUS = Object.freeze([
     title: '커리어',
     items: [
       { to: '/board/certification', name: '어학·자격증' },
+      { to: '/board/contest-study', name: '공모전·스터디' },
+      { to: '/board/part-time-job', name: '아르바이트' },
+      { to: '/board/graduate-school', name: '대학원' },
       {
-        to: '/board/contest-study',
-        name: '공모전·스터디',
+        to: '/board/exam-prep',
+        name: '시험·전문직 준비',
         feature: FEATURE_FLAG.newBoard,
       },
       {
-        to: '/board/part-time-job',
-        name: '아르바이트',
+        to: '/board/job-seeking',
+        name: '취업·진로·인턴',
         feature: FEATURE_FLAG.newBoard,
       },
       {
-        to: '/board/graduate-school',
-        name: '대학원',
+        to: '/board/recruiting',
+        name: '채용',
+        feature: FEATURE_FLAG.newBoard,
+      },
+      {
+        to: '/board/alumni-career',
+        name: '퀸송이 커리어 라운지',
         feature: FEATURE_FLAG.newBoard,
       },
     ],

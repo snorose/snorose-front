@@ -10,7 +10,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/shared/constant';
 import { useAuth, useBoardNavigate } from '@/shared/hook';
 
-import { getHomeNotice } from '@/apis';
+import { getHomeNotice } from '@/feature/board/apis';
 
 import styles from './HomeCard.module.css';
 
