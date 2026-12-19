@@ -94,6 +94,12 @@ const LIFE = [
     name: '숙플레이스',
     desc: '눈송이 맛집 커뮤니티',
   },
+  {
+    key: 'small-group',
+    id: 44,
+    name: '소모임',
+    desc: '관심사 기반 모임·교류 커뮤니티',
+  },
 ] as const satisfies readonly Board[];
 
 const CULTURE = [
@@ -240,6 +246,30 @@ const CAREER = [
     id: 57,
     name: '대학원',
     desc: '대학원 준비·생활 커뮤니티',
+  },
+  {
+    key: 'exam-prep',
+    id: 53,
+    name: '시험·전문직 준비',
+    desc: '시험·전문직 준비 정보·공부 커뮤니티',
+  },
+  {
+    key: 'job-seeking',
+    id: 52,
+    name: '취업·진로·인턴',
+    desc: '취업·진로·인턴 정보·고민 커뮤니티',
+  },
+  {
+    key: 'recruiting',
+    id: 51,
+    name: '채용',
+    desc: '채용 공고·정보 공유 커뮤니티',
+  },
+  {
+    key: 'alumni-career',
+    id: 58,
+    name: '퀸송이 커리어 라운지',
+    desc: '경력직 눈송이들의 커리어·소통 커뮤니티',
   },
 ] as const satisfies readonly Board[];
 
