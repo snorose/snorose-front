@@ -131,7 +131,8 @@
     "compression": "1.8.2",
     "on-headers": "1.1.0",
     "path-to-regexp@0.1.x": "0.1.13",
-    "uuid": "$uuid"
+    "uuid": "$uuid",
+    "minimatch@^9": "11.0.8"
   },
   "browserslist": {
     "production": [
