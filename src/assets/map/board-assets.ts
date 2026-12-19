@@ -6,6 +6,9 @@ import {
   IllustrationBookshelf,
   IllustrationBoxStarsCircle,
   IllustrationBoxStarsOpen,
+  IllustrationBriefcaseSignpost,
+  IllustrationCalendarStopwatch,
+  IllustrationCrownComments,
   IllustrationCup,
   IllustrationDumbbellTowel,
   IllustrationFlask,
@@ -25,7 +28,9 @@ import {
   IllustrationPeopleComments,
   IllustrationPhoneBooks,
   IllustrationPotPaper,
+  IllustrationPuzzle,
   IllustrationResidence,
+  IllustrationResumeSearch,
   IllustrationSnowfall,
   IllustrationSnowfallCircle,
   IllustrationSnowGround,
@@ -380,6 +385,51 @@ export const BOARD_IMAGES: Partial<Record<BoardKey, BoardImages>> = {
       bottom: '1.6rem',
       width: '8.5rem',
       height: '6.9rem',
+    },
+  },
+  'exam-prep': {
+    category: IllustrationCalendarStopwatch,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '1rem',
+      width: '8.3rem',
+      height: '7.1rem',
+    },
+  },
+  'job-seeking': {
+    category: IllustrationBriefcaseSignpost,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.6rem',
+      width: '7.4rem',
+      height: '7.4rem',
+    },
+  },
+  recruiting: {
+    category: IllustrationResumeSearch,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '0.5rem',
+      width: '7.6rem',
+      height: '7.4rem',
+    },
+  },
+  'alumni-career': {
+    category: IllustrationCrownComments,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '1.2rem',
+      width: '8.5rem',
+      height: '6.8rem',
+    },
+  },
+  'small-group': {
+    category: IllustrationPuzzle,
+    categoryLayout: {
+      right: '1.1rem',
+      bottom: '1.3rem',
+      width: '7.6rem',
+      height: '6.6rem',
     },
   },
 };
