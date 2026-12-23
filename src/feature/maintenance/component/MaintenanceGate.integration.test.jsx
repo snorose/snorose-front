@@ -351,4 +351,69 @@ describe('status request frequency', () => {
     await act(async () => setVisibility('visible'));
     expect(adapter).toHaveBeenCalledTimes(1);
   });
+  it('keeps the 503 block when an older expired result from another tab arrives late', async () => {
+    response = inactive;
+    await openPage();
+    await act(async () => jest.advanceTimersByTime(2000));
+    // 다른 탭의 조회는 503보다 먼저 시작됐습니다.
+    const otherStartedAt = Date.now() - 1000;
+    const complete = [];
+    defaultAxios.defaults.adapter = jest.fn(
+      (config) =>
+        new Promise((resolve) => {
+          complete.push((result) =>
+            resolve({
+              config,
+              status: 200,
+              statusText: 'OK',
+              headers: new AxiosHeaders(),
+              data: { isSuccess: true, result },
+            })
+          );
+        })
+    );
+
+    await act(async () => {
+      await defaultAxios
+        .get('/v1/example', {
+          adapter: async (config) => {
+            throw new AxiosError('maintenance', undefined, config, undefined, {
+              config,
+              status: 503,
+              statusText: 'Unavailable',
+              headers: new AxiosHeaders(),
+              data: { code: 2135 },
+            });
+          },
+        })
+        .catch(() => {});
+    });
+    expect(complete).toHaveLength(1);
+    expect(getMaintenanceStatus().endAt).toBeNull();
+    expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+
+    const expired = { ...later, endAt: '2026-11-25 20:00:00' };
+    localStorage.setItem(
+      MAINTENANCE_STATUS_STORAGE_KEY,
+      JSON.stringify({
+        checkedAt: Date.now(),
+        status: expired,
+        statusAt: otherStartedAt,
+      })
+    );
+    await act(async () => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: MAINTENANCE_STATUS_STORAGE_KEY })
+      );
+    });
+    expect(getMaintenanceStatus().endAt).toBeNull();
+    expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: '서비스 화면' })).toBeNull();
+
+    const extended = { ...later, endAt: '2026-11-25 23:30:00' };
+    await act(async () => complete[0](extended));
+    expect(getMaintenanceStatus().endAt).toBe(extended.endAt);
+    expect(screen.getByRole('main', { name: '서버 점검 안내' })).toBeVisible();
+    expect(screen.getByText(/서비스 이용 재개 예정/)).toBeVisible();
+  });
 });

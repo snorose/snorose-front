@@ -341,4 +341,63 @@ describe('cooldown and sharing between tabs', () => {
     await tab.status.refreshMaintenanceStatus('interval');
     expect(tab.adapter).toHaveBeenCalledTimes(2);
   });
+  it('keeps a 503 block when an older expired maintenance result from another tab arrives late', async () => {
+    const tab = openTab();
+    const complete: Array<(result: unknown) => void> = [];
+    tab.adapter.mockImplementation(
+      (config) =>
+        new Promise((resolve) => {
+          complete.push((result) =>
+            resolve({
+              config,
+              status: 200,
+              statusText: 'OK',
+              headers: new AxiosHeaders(),
+              data: { isSuccess: true, result },
+            })
+          );
+        })
+    );
+    // 다른 탭의 조회는 503보다 먼저 시작됐습니다.
+    const otherStartedAt = Date.now();
+    jest.advanceTimersByTime(1000);
+
+    await tab.axios.defaultAxios
+      .get('/v1/example', {
+        adapter: async (config) => {
+          throw new AxiosError('maintenance', undefined, config, undefined, {
+            config,
+            status: 503,
+            statusText: 'Unavailable',
+            headers: new AxiosHeaders(),
+            data: { code: 2135 },
+          });
+        },
+      })
+      .catch(() => {});
+    const forced = tab.status.refreshMaintenanceStatus('force');
+    // axios가 adapter를 비동기로 호출할 때까지 기다립니다.
+    for (let i = 0; i < 5; i += 1) await Promise.resolve();
+    expect(complete).toHaveLength(1);
+    expect(tab.config.getMaintenanceStatus().endAt).toBeNull();
+
+    const expired = { ...active, endAt: '2026-11-22 14:00:00' };
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        checkedAt: Date.now(),
+        status: expired,
+        statusAt: otherStartedAt,
+      })
+    );
+    await tab.status.refreshMaintenanceStatus('storage');
+    expect(tab.config.getMaintenanceStatus().endAt).toBeNull();
+    expect(tab.config.isMaintenanceTime()).toBe(true);
+
+    const extended = { ...active, endAt: '2026-11-22 20:00:00' };
+    complete[0](extended);
+    await forced;
+    expect(tab.config.getMaintenanceStatus().endAt).toBe(extended.endAt);
+    expect(tab.config.isMaintenanceTime()).toBe(true);
+  });
 });
