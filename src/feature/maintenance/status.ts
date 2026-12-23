@@ -125,12 +125,13 @@ function applyStatus(status: MaintenanceStatus, statusAt: number) {
   }
 }
 
-// 다른 탭의 더 새로운 응답을 요청 없이 반영합니다. 점검 시작은 항상 따르고,
-// 점검 종료는 이 탭이 점검 오류를 받은 이후에 시작된 조회일 때만 따릅니다.
+// 다른 탭의 더 새로운 응답을 요청 없이 반영합니다. 이 탭이 점검 오류(503 등)로
+// 상태를 바꾼 시점 이전·동시에 시작된 조회는 점검 여부와 관계없이 무시합니다.
+// 이전 응답이 최신 차단 상태(endAt: null)를 덮거나 진행 중인 강제 조회를 무효화하지 않게 합니다.
 function applySharedStatus(shared: SharedStatus | undefined) {
   if (!shared?.status || !shared.statusAt) return;
   if (shared.statusAt <= appliedStatusAt) return;
-  if (!shared.status.inProgress && shared.statusAt <= externalChangeAt) return;
+  if (shared.statusAt <= externalChangeAt) return;
   applyStatus(shared.status, shared.statusAt);
 }
 
