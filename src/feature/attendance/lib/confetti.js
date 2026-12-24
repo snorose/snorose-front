@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti';
 
-export const fireSnow = () => {
+const emitSnow = () => {
   const columns = 24;
 
   for (let column = 0; column < columns; column += 1) {
@@ -19,6 +19,14 @@ export const fireSnow = () => {
       scalar: 0.5 + Math.random() * 0.5,
       disableForReducedMotion: true,
     });
+  }
+};
+
+export const fireSnow = () => {
+  emitSnow();
+
+  for (let delay = 1000; delay <= 4000; delay += 1000) {
+    setTimeout(emitSnow, delay);
   }
 };
 
