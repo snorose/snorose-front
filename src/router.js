@@ -77,6 +77,7 @@ import {
   DeleteAccountPage,
   EditProfilePage,
   MyPage,
+  OptionalConsentPage,
   PointLogListPage,
   PrivacySettingsPage,
 } from '@/page/user';
@@ -757,6 +758,14 @@ export const routeList = [
       //   path: '/my-page/inquiry-report',
       //   element: <FAQPage />,
       // },
+      {
+        path: ROUTE.mypageOptionalConsent,
+        element: (
+          <ProtectedRoute>
+            <OptionalConsentPage />
+          </ProtectedRoute>
+        ),
+      },
       {
         path: ROUTE.mypagePrivacySettings,
         element: (

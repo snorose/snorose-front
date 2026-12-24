@@ -15,6 +15,7 @@ export default function PrivacySettingsPage() {
         items={[
           { label: '개인정보 처리방침', link: ROUTE.mypagePraivacyPoicy },
           { label: '서비스 이용 약관', link: ROUTE.mypageServicePolicy },
+          { label: '선택 동의 관리', link: ROUTE.mypageOptionalConsent },
         ]}
       />
     </section>

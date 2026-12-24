@@ -22,6 +22,7 @@ export const ROUTE = Object.freeze({
   mypageEditInfo: '/my-page/edit-info',
   mypagePoint: '/my-page/view-point-list',
   mypageDeleteAccount: '/my-page/delete-account',
+  mypageOptionalConsent: '/my-page/optional-consent',
   mypagePrivacySettings: '/my-page/privacy-settings',
   mypagePraivacyPoicy: '/my-page/privacy-policy',
   mypageServicePolicy: '/my-page/service-policy',
