@@ -1,17 +1,36 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { IconMultiInfoCircle } from '@snorose/icons';
 
-import { BackAppBar, Chip, Switch } from '@/shared/component';
+import { BackAppBar, Chip, ConfirmModal, Switch } from '@/shared/component';
 import { ROUTE } from '@/shared/constant';
+import { ModalContext } from '@/shared/context';
 
 import styles from './OptionalConsentPage.module.css';
 
 const CONSENT_TITLE = '서비스 이용 분석을 위한 개인정보 수집 및 이용';
 
+const WITHDRAW_CONSENT_MODAL_ID = 'withdraw-analytics-consent';
+const WITHDRAW_CONSENT_MODAL_TEXT = {
+  title: '이용 분석 동의를 철회할까요?',
+  description: `<span class="${styles.withdrawDescription}">철회 이후 Google Analytics 4를<br />통한 이용 분석이 중단됩니다.</span>`,
+  cancelText: '취소',
+  confirmText: '동의 철회',
+};
+
 export default function OptionalConsentPage() {
   const [isEnabled, setIsEnabled] = useState(false);
+  const { modal, setModal } = useContext(ModalContext);
+
+  const handleToggle = () => {
+    if (isEnabled) {
+      setModal({ id: WITHDRAW_CONSENT_MODAL_ID });
+      return;
+    }
+
+    setIsEnabled(true);
+  };
 
   return (
     <section>
@@ -33,7 +52,7 @@ export default function OptionalConsentPage() {
             <Switch
               label={CONSENT_TITLE}
               isEnabled={isEnabled}
-              onToggle={() => setIsEnabled((enabled) => !enabled)}
+              onToggle={handleToggle}
             />
           </div>
           <Link to={ROUTE.mypagePraivacyPoicy} className={styles.details}>
@@ -51,6 +70,16 @@ export default function OptionalConsentPage() {
           </p>
         </div>
       </div>
+      {modal.id === WITHDRAW_CONSENT_MODAL_ID && (
+        <ConfirmModal
+          modalText={WITHDRAW_CONSENT_MODAL_TEXT}
+          onConfirm={() => setIsEnabled(false)}
+        >
+          <p className={styles.withdrawNote}>
+            기존 서비스 이용에는 영향을 주지 않습니다.
+          </p>
+        </ConfirmModal>
+      )}
     </section>
   );
 }

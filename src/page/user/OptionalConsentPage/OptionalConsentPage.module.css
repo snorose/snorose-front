@@ -69,3 +69,14 @@
   place-items: center;
   height: 2.4rem;
 }
+
+.withdrawDescription {
+  font: var(--text-headline-2-med);
+}
+
+.withdrawNote {
+  margin: 0.8rem 1rem 0;
+  font: var(--text-body-1-reg);
+  color: var(--grey-4);
+  text-align: center;
+}
