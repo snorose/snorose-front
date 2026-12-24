@@ -7,5 +7,6 @@ export { default as MyPostListErrorFallback } from './MyPostList/MyPostListError
 export { default as PointLog } from './PointLog/PointLog';
 export { default as PointLogList } from './PointLogList/PointLogList';
 export { default as PointLogListErrorFallback } from './PointLogList/PointLogListErrorFallback';
+export { default as PolicyMenu } from './PolicyMenu/PolicyMenu';
 export { default as PolicyTab } from './PolicyTab/PolicyTab';
 export { default as TopOverlay } from './TopOverlay/TopOverlay';

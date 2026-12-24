@@ -1,6 +1,11 @@
 import { Navigate } from 'react-router-dom';
 
-import { FEATURE_FLAG, NEW_BOARD_KILL_SWITCH, ROLE } from '@/shared/constant';
+import {
+  FEATURE_FLAG,
+  NEW_BOARD_KILL_SWITCH,
+  ROLE,
+  ROUTE,
+} from '@/shared/constant';
 import { NEW_BOARD_KEYS } from '@/shared/lib';
 import { attendanceLoader } from '@/shared/loader';
 import { AppLayout, NavbarLayout } from '@/shared/ui';
@@ -73,6 +78,7 @@ import {
   EditProfilePage,
   MyPage,
   PointLogListPage,
+  PrivacySettingsPage,
 } from '@/page/user';
 
 import App from '@/App';
@@ -751,6 +757,14 @@ export const routeList = [
       //   path: '/my-page/inquiry-report',
       //   element: <FAQPage />,
       // },
+      {
+        path: ROUTE.mypagePrivacySettings,
+        element: (
+          <ProtectedRoute>
+            <PrivacySettingsPage />
+          </ProtectedRoute>
+        ),
+      },
       {
         path: '/my-page/privacy-policy',
         element: <PrivacyPolicyPage />,

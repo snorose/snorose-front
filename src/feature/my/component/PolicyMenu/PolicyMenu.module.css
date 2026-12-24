@@ -1,0 +1,30 @@
+.infoWrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 1.3rem;
+  margin: 0 2rem;
+  background: var(--grey-1);
+  border-radius: 0.5rem;
+}
+
+.itemList {
+  border-bottom: 0.1rem solid var(--grey-3);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  font: var(--text-headline-2-med);
+  color: var(--grey-4);
+
+  svg {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
