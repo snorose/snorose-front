@@ -78,6 +78,7 @@ import {
   EditProfilePage,
   MyPage,
   OptionalConsentPage,
+  OptionalConsentTermsPage,
   PointLogListPage,
   PrivacySettingsPage,
 } from '@/page/user';
@@ -765,6 +766,12 @@ export const routeList = [
             <OptionalConsentPage />
           </ProtectedRoute>
         ),
+        children: [
+          {
+            path: ROUTE.mypageOptionalConsentTerms,
+            element: <OptionalConsentTermsPage />,
+          },
+        ],
       },
       {
         path: ROUTE.mypagePrivacySettings,

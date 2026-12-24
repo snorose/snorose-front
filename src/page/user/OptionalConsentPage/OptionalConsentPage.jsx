@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutlet } from 'react-router-dom';
 
 import { IconMultiInfoCircle } from '@snorose/icons';
 
@@ -21,6 +21,7 @@ const WITHDRAW_CONSENT_MODAL_TEXT = {
 
 export default function OptionalConsentPage() {
   const [isEnabled, setIsEnabled] = useState(false);
+  const termsPage = useOutlet();
   const { modal, setModal } = useContext(ModalContext);
 
   const handleToggle = () => {
@@ -31,6 +32,8 @@ export default function OptionalConsentPage() {
 
     setIsEnabled(true);
   };
+
+  if (termsPage) return termsPage;
 
   return (
     <section>
@@ -55,7 +58,10 @@ export default function OptionalConsentPage() {
               onToggle={handleToggle}
             />
           </div>
-          <Link to={ROUTE.mypagePraivacyPoicy} className={styles.details}>
+          <Link
+            to={ROUTE.mypageOptionalConsentTerms}
+            className={styles.details}
+          >
             자세히 보기
           </Link>
         </div>
