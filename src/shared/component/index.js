@@ -22,6 +22,7 @@ export { default as PasswordInput } from './form/input/PasswordInput';
 export { default as TextFieldBlue } from './form/input/TextFieldBlue';
 export { default as TextInput } from './form/input/TextInput';
 export { default as Label } from './form/Label/Label';
+export { default as Switch } from './form/Switch/Switch';
 export { default as Textarea } from './form/Textarea/Textarea';
 export { default as TextareaFieldBlue } from './form/Textarea/TextareaFieldBlue';
 

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 
+import { Switch } from '@/shared/component';
+
 import style from './SettingItem.module.css';
 
 const backgroundStyle = {
@@ -27,26 +29,18 @@ export default function SettingItem({
       </div>
 
       <div className={style.right}>
-        <Switch isEnabled={isEnabled} onToggle={onToggle} disabled={disabled} />
+        <Switch
+          label={title}
+          isEnabled={isEnabled}
+          onToggle={onToggle}
+          disabled={disabled}
+        />
         {hasTerms && (
           <Link to={to} className={style.termsLink}>
             약관
           </Link>
         )}
       </div>
-    </div>
-  );
-}
-
-function Switch({ isEnabled = false, onToggle, disabled }) {
-  const enabled = disabled ? false : isEnabled;
-
-  return (
-    <div
-      className={`${style.switch} ${enabled ? style.on : style.off}`}
-      onClick={disabled ? undefined : onToggle}
-    >
-      <div className={style.slider}></div>
     </div>
   );
 }

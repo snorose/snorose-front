@@ -61,6 +61,7 @@ jest.mock('@/shared/component', () => ({
   FetchLoadingOverlay: jest.requireActual(
     '@/shared/component/loading/FetchLoadingOverlay/FetchLoadingOverlay'
   ).default,
+  Switch: jest.requireActual('@/shared/component/form/Switch/Switch').default,
   BackAppBar: () => null,
 }));
 jest.mock('@/shared/hook', () => ({
@@ -437,15 +438,9 @@ describe('시험후기 다운로드 확인 모달', () => {
 });
 
 describe('알림 설정의 오류 및 안내 분기', () => {
-  async function loadNotificationSwitch() {
-    const { container } = renderConsumer(
-      <AlertSettingPage />,
-      '/alert-setting'
-    );
-    await screen.findByText('알림 받기');
-    // Production Switch has no role/name; keep the real widget and target its CSS class.
-    // eslint-disable-next-line testing-library/no-node-access, testing-library/no-container
-    return container.querySelector('.switch');
+  function loadNotificationSwitch() {
+    renderConsumer(<AlertSettingPage />, '/alert-setting');
+    return screen.findByRole('switch', { name: '알림 받기' });
   }
 
   it('저장 실패 시 문자열 오류 메시지를 표시하고 스위치를 원래 상태로 되돌린다', async () => {

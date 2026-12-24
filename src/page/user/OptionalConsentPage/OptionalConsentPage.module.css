@@ -1,0 +1,71 @@
+.content {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem var(--default-margin) 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  min-height: 9.3rem;
+  padding: 1.4rem 2rem;
+  background-color: var(--grey-1);
+  border-radius: 0.5rem;
+}
+
+.heading {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.title {
+  font: var(--text-headline-2-med);
+  color: var(--grey-4);
+  word-break: keep-all;
+}
+
+.badge {
+  flex-shrink: 0;
+}
+
+.switch {
+  justify-self: end;
+  padding-top: 0.4rem;
+}
+
+.details {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font: var(--text-body-2-reg);
+  color: var(--grey-3-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notice {
+  display: flex;
+
+  gap: 0.6rem;
+
+  align-items: flex-start;
+
+  padding: 1.1rem 1.5rem;
+
+  font: var(--text-body-2-reg);
+
+  color: var(--grey-4);
+
+  word-break: keep-all;
+
+  background-color: var(--blue-0);
+  border-radius: 0.5rem;
+}
+
+.noticeIcon {
+  display: grid;
+  flex: 0 0 2.4rem;
+  place-items: center;
+  height: 2.4rem;
+}
