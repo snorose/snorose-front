@@ -25,7 +25,7 @@ const emitSnow = () => {
 export const fireSnow = () => {
   emitSnow();
 
-  for (let delay = 1000; delay <= 4000; delay += 1000) {
+  for (let delay = 1000; delay <= 3000; delay += 1000) {
     setTimeout(emitSnow, delay);
   }
 };
