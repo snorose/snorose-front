@@ -38,6 +38,7 @@
 
 .title {
   font: var(--text-headline-1-bold);
+  font-size: 2rem;
 }
 
 .actions {
