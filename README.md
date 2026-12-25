@@ -45,6 +45,24 @@
 
 <br />
 
+## 로컬 개발 환경
+
+이 저장소는 [`.nvmrc`](.nvmrc)에 Node.js 버전을 지정합니다. [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)을 설치한 뒤 저장소 루트에서 다음 명령을 실행합니다.
+
+```sh
+nvm install
+nvm use
+node -v
+npm ci
+npm start
+```
+
+새 터미널에서도 개발을 시작하기 전에 `nvm use`로 저장소의 버전을 적용합니다.
+
+Cloudflare Pages의 Preview와 Production 빌드도 `.nvmrc`에 지정된 버전을 사용합니다. `NODE_VERSION`이 별도로 설정된 환경에서는 `.nvmrc`와 같은 값으로 맞춥니다. 버전을 변경할 때는 두 환경의 빌드 로그에서 적용된 Node.js 버전을 확인합니다. [Cloudflare Pages 빌드 설정](https://developers.cloudflare.com/pages/configuration/build-image/)
+
+<br />
+
 ## 📂 주요 기능
 
 - **회원가입 및 로그인**
