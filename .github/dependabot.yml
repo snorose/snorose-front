@@ -5,5 +5,4 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
-    allow:
-      - dependency-name: '@snorose/icons'
+    open-pull-requests-limit: 0
