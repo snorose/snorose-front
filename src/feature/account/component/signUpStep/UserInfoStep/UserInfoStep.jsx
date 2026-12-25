@@ -17,7 +17,12 @@ import {
 } from '@/shared/component';
 import { MAJORS } from '@/shared/constant';
 
-import { PrivacyTermModal } from '@/feature/account/component/TermModal';
+import {
+  ANALYTICS_CONSENT_TITLE,
+  AnalyticsConsentTerms,
+  PrivacyTermModal,
+  TermModal,
+} from '@/feature/account/component/TermModal';
 import {
   validateBirthday,
   validateNickname,
@@ -33,6 +38,7 @@ export default function UserInfoStep({ setFormData, formData }) {
   const register = useRegister();
 
   const [isPrivacyTermsChecked, setIsPrivacyTermsChecked] = useState(false);
+  const [isAnalyticsTermsChecked, setIsAnalyticsTermsChecked] = useState(false);
 
   const isFormValid =
     validateNickname(formData.nickname) === 'valid' &&
@@ -148,6 +154,14 @@ export default function UserInfoStep({ setFormData, formData }) {
           required
           isChecked={isPrivacyTermsChecked}
           setIsChecked={setIsPrivacyTermsChecked}
+          TermsModal={PrivacyTermModal}
+        />
+        <CheckTerms
+          id='analyticsTerms'
+          label={`${ANALYTICS_CONSENT_TITLE} 동의`}
+          isChecked={isAnalyticsTermsChecked}
+          setIsChecked={setIsAnalyticsTermsChecked}
+          TermsModal={AnalyticsTermModal}
         />
       </div>
 
@@ -169,14 +183,11 @@ function CheckTerms({
   isChecked = false,
   required = false,
   setIsChecked,
+  TermsModal,
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const tagStyle = required ? styles.required : styles.optional;
   const tag = required ? '필수' : '선택';
-
-  const handlePrivacyTermClick = () => {
-    setIsModalOpen(true);
-  };
 
   const handleCheckboxChange = () => {
     setIsChecked(!isChecked);
@@ -217,16 +228,30 @@ function CheckTerms({
         <p className={styles.checkboxLabel}>{label}</p>
       </label>
 
-      <div className={styles.termsLink} onClick={handlePrivacyTermClick}>
-        <IconChevronRight width={20} height={20} />
-      </div>
+      <button
+        type='button'
+        className={styles.termsLink}
+        aria-label={`${label} 약관 보기`}
+        onClick={() => setIsModalOpen(true)}
+      >
+        <IconChevronRight width={20} height={20} aria-hidden='true' />
+      </button>
 
-      {isModalOpen && id === 'privacyTerms' && (
-        <PrivacyTermModal
-          onAgree={handleModalAgree}
-          onClose={handleModalClose}
-        />
+      {isModalOpen && (
+        <TermsModal onAgree={handleModalAgree} onClose={handleModalClose} />
       )}
     </div>
+  );
+}
+
+function AnalyticsTermModal({ onAgree, onClose }) {
+  return (
+    <TermModal
+      title={ANALYTICS_CONSENT_TITLE}
+      onAgree={onAgree}
+      onClose={onClose}
+    >
+      <AnalyticsConsentTerms />
+    </TermModal>
   );
 }
