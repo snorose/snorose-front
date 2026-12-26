@@ -1,10 +1,15 @@
 .fullScreenContainer {
   position: fixed;
+  top: 0;
   z-index: 15;
+
   width: 100%;
   max-width: var(--default-width);
   height: 100vh;
+  height: 100dvh;
+
   overflow: hidden;
+
   background-color: var(--blue-0);
 }
 .pagination {
@@ -18,7 +23,10 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding-top: 6rem; /*topContainer만큼 밑으로 내려줘야 함*/
+
+  /* 고정 앱바 높이와 시각적 균형을 고려한 여백 */
+  padding-top: calc(var(--default-appbar-height) + 2rem);
+  padding-bottom: 4rem;
 }
 .attachmentsContainer {
   width: 100%;
