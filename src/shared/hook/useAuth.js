@@ -40,6 +40,8 @@ const useAuth = () => {
     return 'unauthenticated';
   }, [isFetching, isSuccess]);
 
+  // TODO: 여러 화면에서 사용하는 공용 훅이라 전환 범위가 넓어 JSDoc으로 탈퇴 함수의 타입을 선언했습니다.
+  // 호출부를 함께 검토한 뒤 TypeScript로 전환합니다.
   /**
    * 탈퇴에 성공하면 안내 메시지를 표시하고 로그아웃합니다.
    * 탈퇴에 실패하면 서버 오류 메시지를 표시합니다.

@@ -5,6 +5,8 @@ import { ModalContext } from '@/shared/context/ModalContext';
 
 import styles from './ConfirmModal.module.css';
 
+// TODO: 여러 화면에서 사용하는 공용 컴포넌트라 전환 범위가 넓어 JSDoc으로 props 타입을 선언했습니다.
+// 호출부를 함께 검토한 뒤 TSX로 전환합니다.
 /**
  * 확인 또는 취소를 선택할 수 있는 모달을 표시합니다.
  *
