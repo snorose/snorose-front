@@ -27,7 +27,7 @@
     "@growthbook/growthbook-react": "^1.6.0",
     "@sentry/react": "^10.53.1",
     "@snorose/icons": "^1.10.0",
-    "@svgr/webpack": "^8.1.0",
+    "@svgr/webpack": "8.1.0",
     "@tanstack/react-query": "^5.51.23",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/user-event": "^13.2.1",
