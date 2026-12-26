@@ -15,13 +15,12 @@ import {
 import styles from './PointLogListPage.module.css';
 
 export default function PointLogListPage() {
-  const { userInfo } = useAuth({
-    isRequiredAuth: true,
-  });
+  const { userInfo } = useAuth();
+  const balance = userInfo.balance;
 
   return (
     <section className={styles.container}>
-      <BackAppBar />
+      <BackAppBar title='' />
 
       <div className={styles.contentWrapper}>
         <div className={styles.topContainer}>
@@ -35,7 +34,7 @@ export default function PointLogListPage() {
               focusable='false'
             />
             <span className={styles.totalPoints}>
-              {userInfo?.balance.toLocaleString()}
+              {typeof balance === 'number' ? balance.toLocaleString() : null}
             </span>
           </div>
         </div>
