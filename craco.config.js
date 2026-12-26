@@ -6,6 +6,9 @@ const noopServiceWorkerMiddleware = require('react-dev-utils/noopServiceWorkerMi
 const redirectServedPath = require('react-dev-utils/redirectServedPathMiddleware');
 
 const axiosPackageRoot = path.dirname(require.resolve('axios/package.json'));
+const reactRouterDomEntry = require.resolve('react-router/dom', {
+  paths: [path.dirname(require.resolve('react-router-dom'))],
+});
 
 module.exports = {
   devServer(config) {
@@ -68,6 +71,11 @@ module.exports = {
       moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
         '^axios$': path.join(axiosPackageRoot, 'dist/node/axios.cjs'),
+        // Jest 27 cannot resolve the React Router DOM export subpath.
+        '^react-router/dom$': path.join(
+          path.dirname(reactRouterDomEntry),
+          'dom-export.js'
+        ),
         // CRA의 jest 27은 package.json "exports"를 읽지 못해 Tiptap 하위 경로(@tiptap/pm/*, @tiptap/core/jsx-runtime)가 ESM·TS 원본으로 잡히므로 빌드된 CommonJS 파일로 연결한다.
         '^@tiptap/pm/(.*)$':
           '<rootDir>/node_modules/@tiptap/pm/dist/$1/index.cjs',
