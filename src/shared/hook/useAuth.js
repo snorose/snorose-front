@@ -40,6 +40,13 @@ const useAuth = () => {
     return 'unauthenticated';
   }, [isFetching, isSuccess]);
 
+  /**
+   * 탈퇴에 성공하면 안내 메시지를 표시하고 로그아웃합니다.
+   * 탈퇴에 실패하면 서버 오류 메시지를 표시합니다.
+   *
+   * @param {string} currentPassword - 회원이 입력한 현재 비밀번호
+   * @param {{ onSuccess?: () => void, onError?: () => void }} [callbacks] - 탈퇴 성공 또는 실패 후 실행할 콜백
+   */
   const withdraw = async (currentPassword, { onSuccess, onError } = {}) => {
     try {
       await withdrawAccount({

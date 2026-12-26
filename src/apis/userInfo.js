@@ -1,5 +1,11 @@
 import { authAxios } from '@/axios';
 
+/**
+ * 현재 비밀번호를 확인해 회원 탈퇴를 요청합니다.
+ * 비밀번호가 일치하지 않으면 서버는 400 오류(코드 2016)를 반환합니다.
+ *
+ * @param {{ currentPassword: string }} body - 현재 비밀번호를 담은 요청 본문
+ */
 export const withdrawAccount = async (body) => {
   const response = await authAxios.delete('/v1/users/withdraw', {
     data: body,

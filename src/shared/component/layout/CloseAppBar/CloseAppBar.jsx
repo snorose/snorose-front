@@ -4,6 +4,18 @@ import { IconX } from '@snorose/icons';
 
 import styles from './CloseAppBar.module.css';
 
+/**
+ * 닫기 버튼이 있는 상단 바를 표시합니다. 별도 닫기 동작을 지정하지 않으면 이전 화면으로 돌아갑니다.
+ *
+ * @param {{
+ *   alignRight?: boolean,
+ *   children?: import('react').ReactNode,
+ *   stroke?: string,
+ *   onClose?: () => void,
+ *   notFixed?: boolean,
+ *   backgroundColor?: string,
+ * }} props - 버튼 정렬과 색상, 상단 바의 내용·위치, 닫기 동작을 설정하는 속성
+ */
 export default function CloseAppBar({
   alignRight = false,
   children,

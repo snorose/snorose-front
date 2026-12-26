@@ -5,6 +5,22 @@ import { ModalContext } from '@/shared/context/ModalContext';
 
 import styles from './ConfirmModal.module.css';
 
+/**
+ * 확인 또는 취소를 선택할 수 있는 모달을 표시합니다.
+ *
+ * @param {{
+ *   modalText: {
+ *     title: string,
+ *     description?: string | null,
+ *     confirmText: string,
+ *     cancelText: string,
+ *   },
+ *   onConfirm: () => void,
+ *   onCancel?: () => unknown,
+ *   children?: import('react').ReactNode,
+ *   confirmButtonClassName?: string,
+ * }} props - 모달 문구, 확인·취소 동작, 추가 내용과 확인 버튼 스타일을 설정하는 속성
+ */
 export default function ConfirmModal({
   modalText,
   onConfirm,

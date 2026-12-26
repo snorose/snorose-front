@@ -17,6 +17,7 @@ import { AppError } from '@/shared/lib';
 
 import { ERROR_CODE } from '@/feature/alert/constant';
 import { PushNotificationManager } from '@/feature/alert/lib';
+import { logout } from '@/feature/auth/apis';
 import CommentInput from '@/feature/comment/component/CommentInput/CommentInput';
 import { CommentContextProvider } from '@/feature/comment/context/CommentContext';
 import ReviewDownload from '@/feature/exam/component/ReviewDownload/ReviewDownload';
@@ -24,6 +25,7 @@ import { useDeleteExamReviewHandler } from '@/feature/exam/hook/useDeleteExamRev
 
 import AlertSettingPage from '@/page/alert/AlertSettingPage/AlertSettingPage';
 import ChangePwPage from '@/page/user/ChangePwPage/ChangePwPage';
+import DeleteAccountPage from '@/page/user/DeleteAccountPage/DeleteAccountPage';
 
 import {
   deleteExamReview,
@@ -32,6 +34,7 @@ import {
   postComment,
   updateNotificationSettings,
   updatePassword,
+  withdrawAccount,
 } from '@/apis';
 
 // Keep the real consumers, mutations, router, useToast, provider and rendered Toast.
@@ -62,6 +65,7 @@ jest.mock('@/shared/component', () => ({
     '@/shared/component/loading/FetchLoadingOverlay/FetchLoadingOverlay'
   ).default,
   BackAppBar: () => null,
+  CloseAppBar: () => null,
 }));
 jest.mock('@/shared/hook', () => ({
   useToast: jest.requireActual('./useToast').default,
@@ -101,6 +105,7 @@ jest.mock('@/feature/alert/lib', () => ({
   },
 }));
 jest.mock('@/apis', () => ({
+  withdrawAccount: jest.fn(),
   updatePassword: jest.fn(),
   postComment: jest.fn(),
   deleteComment: jest.fn(),
@@ -110,6 +115,7 @@ jest.mock('@/apis', () => ({
   fetchNotificationSettings: jest.fn(),
   updateNotificationSettings: jest.fn(),
 }));
+jest.mock('@/feature/auth/apis', () => ({ logout: jest.fn() }));
 jest.mock(
   '@snorose/icons',
   () => {
@@ -181,9 +187,11 @@ function renderConsumer(element, path = '/board/first-snow/42') {
             <Routes>
               <Route path='/board/:board/:postId' element={element} />
               <Route path='/change-password' element={element} />
+              <Route path='/my-page/delete-account' element={element} />
               <Route path='/alert-setting' element={element} />
               <Route path='/my-page' element={<h1>내 정보</h1>} />
               <Route path='/reviews' element={<h1>시험후기 목록</h1>} />
+              <Route path='/' element={<h1>홈</h1>} />
             </Routes>
           </MemoryRouter>
         </ModalProvider>
@@ -211,6 +219,59 @@ function enterPasswords() {
     target: { value: 'Newpass2!' },
   });
 }
+
+describe('회원탈퇴 화면', () => {
+  function openWithdrawConfirmation() {
+    renderConsumer(<DeleteAccountPage />, '/my-page/delete-account');
+    const submit = screen.getByRole('button', { name: '탈퇴하기' });
+    expect(submit).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('비밀번호'), {
+      target: { value: 'Current1!' },
+    });
+    userEvent.click(submit);
+  }
+
+  it('확인을 취소하면 요청 없이 이용 안내로 돌아갈 수 있다', () => {
+    openWithdrawConfirmation();
+    userEvent.click(screen.getByRole('button', { name: '취소' }));
+    expect(
+      screen.queryByText('정말 탈퇴하시겠습니까?')
+    ).not.toBeInTheDocument();
+    expect(withdrawAccount).not.toHaveBeenCalled();
+    const back = screen.getByRole('link', { name: '뒤로가기' });
+    expect(back).toHaveAttribute('href', '/my-page?tab=policy');
+    userEvent.click(back);
+    expect(screen.getByRole('heading', { name: '내 정보' })).toBeVisible();
+  });
+
+  it('탈퇴 성공 시 로그아웃하고 홈으로 이동한다', async () => {
+    withdrawAccount.mockResolvedValueOnce({});
+    logout.mockResolvedValueOnce({});
+    openWithdrawConfirmation();
+    userEvent.click(screen.getByRole('button', { name: '확인' }));
+    await expectToast('회원 탈퇴되었어요', 'success');
+    expect(await screen.findByRole('heading', { name: '홈' })).toBeVisible();
+    expect(withdrawAccount).toHaveBeenCalledTimes(1);
+    expect(withdrawAccount).toHaveBeenCalledWith({
+      currentPassword: 'Current1!',
+    });
+    expect(logout).toHaveBeenCalledTimes(1);
+  });
+
+  it('탈퇴 실패 시 모달을 닫고 오류 메시지와 비밀번호 입력을 유지한다', async () => {
+    withdrawAccount.mockRejectedValueOnce({
+      response: { data: { message: '현재 비밀번호가 다릅니다' } },
+    });
+    openWithdrawConfirmation();
+    userEvent.click(screen.getByRole('button', { name: '확인' }));
+    await expectToast('현재 비밀번호가 다릅니다', 'error');
+    expect(
+      screen.queryByText('정말 탈퇴하시겠습니까?')
+    ).not.toBeInTheDocument();
+    expect(screen.getByLabelText('비밀번호')).toHaveValue('Current1!');
+    expect(logout).not.toHaveBeenCalled();
+  });
+});
 
 describe('비밀번호 변경 화면 → 실제 mutation → Toast', () => {
   it('저장 성공 시 페이지가 이동해도 성공 메시지가 유지된다', async () => {
