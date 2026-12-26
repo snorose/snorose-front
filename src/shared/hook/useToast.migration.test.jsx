@@ -18,9 +18,9 @@ import { ERROR_CODE } from '@/feature/alert/constant';
 import { PushNotificationManager } from '@/feature/alert/lib';
 import { logout } from '@/feature/auth/apis';
 import { CommentInput } from '@/feature/comment/component';
-import { CommentContextProvider } from '@/feature/comment/context/CommentContext';
+import { CommentContextProvider } from '@/feature/comment/context';
 import { ReviewDownload } from '@/feature/exam/component';
-import { useDeleteExamReviewHandler } from '@/feature/exam/hook/useDeleteExamReviewHandler';
+import { useDeleteExamReviewHandler } from '@/feature/exam/hook';
 
 import { AlertSettingPage } from '@/page/alert';
 import { ChangePwPage, DeleteAccountPage } from '@/page/user';

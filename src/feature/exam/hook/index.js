@@ -1,0 +1,1 @@
+export { useDeleteExamReviewHandler } from './useDeleteExamReviewHandler';
