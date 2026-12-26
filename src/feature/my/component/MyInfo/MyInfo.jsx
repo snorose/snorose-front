@@ -16,7 +16,7 @@ export default function MyInfo({ userInfo }) {
   const roleId = userInfo?.userRoleId;
   const memberType =
     roleId === ROLE.blacklist
-      ? DEMOTION_LABEL.get(userInfo.blacklistType)
+      ? DEMOTION_LABEL.get(userInfo.blacklistType?.toUpperCase())
       : ROLE_NAME[roleId];
 
   return (

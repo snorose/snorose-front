@@ -74,6 +74,11 @@ export const BOARD_ID = Object.freeze({
   'contest-study': 55,
   'part-time-job': 56,
   'graduate-school': 57,
+  recruiting: 51,
+  'job-seeking': 52,
+  'exam-prep': 53,
+  'alumni-career': 58,
+  'small-group': 44,
 });
 
 export const BOARDS = Object.freeze([
@@ -246,6 +251,31 @@ export const BOARDS = Object.freeze([
     id: 57,
     name: '대학원',
     path: '/board/graduate-school',
+  },
+  {
+    id: 53,
+    name: '시험·전문직 준비',
+    path: '/board/exam-prep',
+  },
+  {
+    id: 52,
+    name: '취업·진로·인턴',
+    path: '/board/job-seeking',
+  },
+  {
+    id: 51,
+    name: '채용',
+    path: '/board/recruiting',
+  },
+  {
+    id: 58,
+    name: '퀸송이 커리어 라운지',
+    path: '/board/alumni-career',
+  },
+  {
+    id: 44,
+    name: '소모임',
+    path: '/board/small-group',
   },
 ]);
 
@@ -529,7 +559,6 @@ export const BOARD_MENUS = [
     title: '짤모음.zip',
     desc: '짤·밈 공유 커뮤니티',
     category: BOARD_CATEGORY.CULTURE,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 1018,
@@ -538,7 +567,6 @@ export const BOARD_MENUS = [
     title: '레숙비언',
     desc: '성소수자 눈송이들의 일상·소통 커뮤니티',
     category: BOARD_CATEGORY.CULTURE,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 55,
@@ -547,7 +575,6 @@ export const BOARD_MENUS = [
     title: '공모전·스터디',
     desc: '공모전 정보·스터디 모집 커뮤니티',
     category: BOARD_CATEGORY.CAREER,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 56,
@@ -556,7 +583,6 @@ export const BOARD_MENUS = [
     title: '아르바이트',
     desc: '아르바이트 정보·후기 커뮤니티',
     category: BOARD_CATEGORY.CAREER,
-    feature: FEATURE_FLAG.newBoard,
   },
   {
     id: 57,
@@ -565,6 +591,50 @@ export const BOARD_MENUS = [
     title: '대학원',
     desc: '대학원 진학·생활 정보 커뮤니티',
     category: BOARD_CATEGORY.CAREER,
+  },
+  {
+    id: 53,
+    to: '/board/exam-prep',
+    textId: 'exam-prep',
+    title: '시험·전문직 준비',
+    desc: '시험·전문직 준비 정보·공부 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 52,
+    to: '/board/job-seeking',
+    textId: 'job-seeking',
+    title: '취업·진로·인턴',
+    desc: '취업·진로·인턴 정보·고민 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 51,
+    to: '/board/recruiting',
+    textId: 'recruiting',
+    title: '채용',
+    desc: '채용 공고·정보 공유 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 58,
+    to: '/board/alumni-career',
+    textId: 'alumni-career',
+    title: '퀸송이 커리어 라운지',
+    desc: '경력직 눈송이들의 커리어·소통 커뮤니티',
+    category: BOARD_CATEGORY.CAREER,
+    feature: FEATURE_FLAG.newBoard,
+  },
+  {
+    id: 44,
+    to: '/board/small-group',
+    textId: 'small-group',
+    title: '소모임',
+    desc: '관심사 기반 모임·교류 커뮤니티',
+    category: BOARD_CATEGORY.LIFE,
     feature: FEATURE_FLAG.newBoard,
   },
 ];
@@ -643,6 +713,24 @@ export const GRADUATE_SCHOOL_CATEGORIES = Object.freeze([
   '기타',
 ]);
 
+export const EXAM_PREP_CATEGORIES = Object.freeze([
+  '공무원',
+  '교직·임용',
+  '회계·세무',
+  '법조',
+  '언론·고시',
+  '기타',
+]);
+
+export const JOB_SEEKING_CATEGORIES = Object.freeze([
+  '사기업',
+  '공기업·공공기관',
+  '외국계',
+  '예체능',
+  '전문직',
+  '기타',
+]);
+
 // 게시판과 카테고리를 연결 (책·전시·건강은 카테고리 없음)
 export const BOARD_CATEGORY_MAP = {
   [BOARD_ID.residence]: RESIDENCE_CATEGORIES,
@@ -660,4 +748,6 @@ export const BOARD_CATEGORY_MAP = {
   [BOARD_ID['contest-study']]: CONTEST_STUDY_CATEGORIES,
   [BOARD_ID['part-time-job']]: PART_TIME_JOB_CATEGORIES,
   [BOARD_ID['graduate-school']]: GRADUATE_SCHOOL_CATEGORIES,
+  [BOARD_ID['exam-prep']]: EXAM_PREP_CATEGORIES,
+  [BOARD_ID['job-seeking']]: JOB_SEEKING_CATEGORIES,
 };

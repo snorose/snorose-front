@@ -15,7 +15,7 @@ import {
   POINT_CATEGORY_ENUM,
   POINT_SOURCE_ENUM,
 } from '@/feature/attendance/constant';
-import { fireConfetti } from '@/feature/attendance/lib/confetti';
+import { fireConfetti, fireSnow } from '@/feature/attendance/lib/confetti';
 
 import { updatePoint } from '@/apis';
 
@@ -32,6 +32,7 @@ const getAttendanceErrorMessage = (error) => {
   if (error?.code === 'ECONNABORTED') return ATTENDANCE_ERROR_MESSAGE.timeout;
   return ATTENDANCE_ERROR_MESSAGE.default;
 };
+const SNOW_END_AT = new Date('2027-01-04T00:00:00+09:00');
 
 export default function AttendancePage() {
   const [loading, setLoading] = useState();
@@ -135,13 +136,14 @@ function AttendanceButton({ setLoading }) {
             ? '스노로즈 리뉴얼 1주년 기념 5P 제공 🎉'
             : TOAST.ATTENDANCE.attendance;
 
-          // 이벤트 기간 동안만 폭죽 효과 실행
-          if (isEventPeriod) {
-            try {
+          try {
+            if (isEventPeriod) {
               fireConfetti();
-            } catch (error) {
-              console.warn('폭죽 효과 실행 중 오류:', error);
+            } else if (now < SNOW_END_AT) {
+              fireSnow();
             }
+          } catch (error) {
+            console.warn('출석 체크 효과 실행 중 오류:', error);
           }
 
           toast.success(message);

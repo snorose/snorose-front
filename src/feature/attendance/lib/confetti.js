@@ -1,5 +1,35 @@
 import confetti from 'canvas-confetti';
 
+const emitSnow = () => {
+  const columns = 24;
+
+  for (let column = 0; column < columns; column += 1) {
+    confetti({
+      particleCount: 5,
+      origin: {
+        x: (column + Math.random()) / columns,
+        y: -Math.random() * 0.25,
+      },
+      shapes: ['circle'],
+      colors: ['#FFFFFF', '#E0F2FE', '#BAE6FD'],
+      startVelocity: 0,
+      gravity: 0.65 + Math.random() * 0.65,
+      drift: (Math.random() - 0.5) * 0.8,
+      ticks: 230,
+      scalar: 0.5 + Math.random() * 0.5,
+      disableForReducedMotion: true,
+    });
+  }
+};
+
+export const fireSnow = () => {
+  emitSnow();
+
+  for (let delay = 1000; delay <= 3000; delay += 1000) {
+    setTimeout(emitSnow, delay);
+  }
+};
+
 export const fireConfetti = (options = {}) => {
   try {
     const {
