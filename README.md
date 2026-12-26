@@ -45,6 +45,22 @@
 
 <br />
 
+## 로컬 개발 환경
+
+로컬 개발과 Cloudflare Pages 빌드의 Node.js 버전은 [`.nvmrc`](.nvmrc)에서 관리합니다. [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)을 설치한 뒤 저장소 루트에서 다음 명령을 실행합니다.
+
+```sh
+nvm install
+nvm use
+node -v
+npm ci
+npm start
+```
+
+새 터미널에서도 개발을 시작하기 전에 `nvm use`로 저장소의 버전을 적용합니다.
+
+<br />
+
 ## 📂 주요 기능
 
 - **회원가입 및 로그인**
