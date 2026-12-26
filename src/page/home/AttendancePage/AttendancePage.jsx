@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLoaderData } from 'react-router-dom';
 
 import { IconPointCircle } from '@snorose/icons';
@@ -21,6 +21,17 @@ import { updatePoint } from '@/apis';
 
 import styles from './AttendancePage.module.css';
 
+const ATTENDANCE_ERROR_MESSAGE = Object.freeze({
+  timeout: '응답이 지연되고 있어요. 잠시 후 다시 시도해주세요',
+  default: '출석체크에 실패했어요. 잠시 후 다시 시도해주세요',
+});
+
+const getAttendanceErrorMessage = (error) => {
+  const serverMessage = error?.response?.data?.message;
+  if (serverMessage) return serverMessage;
+  if (error?.code === 'ECONNABORTED') return ATTENDANCE_ERROR_MESSAGE.timeout;
+  return ATTENDANCE_ERROR_MESSAGE.default;
+};
 const SNOW_END_AT = new Date('2027-01-04T00:00:00+09:00');
 
 export default function AttendancePage() {
@@ -78,31 +89,41 @@ function AlertSetting() {
 }
 
 function AttendanceButton({ setLoading }) {
-  const { attendance } = useLoaderData();
+  const loaderData = useLoaderData();
+  const attendance = Boolean(loaderData?.attendance);
 
   const queryClient = useQueryClient();
-  const { userInfo } = useAuth();
+  const { userInfo, status } = useAuth();
   const { toast } = useToast();
 
   const [isAttendance, setIsAttendance] = useState(attendance);
   const [disabled, setDisabled] = useState(false);
+  const isSubmittingRef = useRef(false);
+
+  const encryptedUserId = userInfo?.encryptedUserId;
+  const isUserReady = status !== 'loading' && Boolean(encryptedUserId);
 
   const handleCheckIn = () => {
+    if (isSubmittingRef.current || !isUserReady) return;
+
+    isSubmittingRef.current = true;
     setDisabled(true);
     setLoading(true);
     updatePoint({
-      encryptedUserId: userInfo?.encryptedUserId,
+      encryptedUserId,
       category: POINT_CATEGORY_ENUM.ATTENDANCE,
       source: POINT_SOURCE_ENUM.ATTENDANCE,
     })
       .then(({ status }) => {
         if (status === 200) {
           const today = new Date();
-          queryClient.invalidateQueries([
-            QUERY_KEY.attendance,
-            today.getFullYear(),
-            today.getMonth() + 1,
-          ]);
+          queryClient.invalidateQueries({
+            queryKey: [
+              QUERY_KEY.attendance,
+              today.getFullYear(),
+              today.getMonth() + 1,
+            ],
+          });
 
           // 출석체크 - 리뉴얼 1주년(10/12) 기간 동안 특별 메시지 표시 (KST)
           const now = new Date();
@@ -129,10 +150,11 @@ function AttendanceButton({ setLoading }) {
         }
         setIsAttendance(true);
       })
-      .catch(({ response }) => {
-        toast.error(response.data.message);
+      .catch((error) => {
+        toast.error(getAttendanceErrorMessage(error));
       })
       .finally(() => {
+        isSubmittingRef.current = false;
         setDisabled(false);
         setLoading(false);
       });
@@ -149,7 +171,7 @@ function AttendanceButton({ setLoading }) {
   return (
     <button
       className={styles.attendanceButton}
-      disabled={disabled}
+      disabled={disabled || !isUserReady}
       onClick={handleCheckIn}
     >
       출석하고 포인트 받기

@@ -34,15 +34,24 @@ export default function MaintenanceGate({ children }) {
 
   useEffect(() => {
     const check = () => {
-      void refreshMaintenanceStatus();
+      // 백그라운드 탭은 상태 API를 주기 조회하지 않고, 복귀하거나 다른 탭이 공유할 때 반영합니다.
+      if (document.visibilityState !== 'hidden') {
+        void refreshMaintenanceStatus('interval');
+      }
       void refreshMaintenanceAccess();
     };
     const onFocus = () => {
-      void refreshMaintenanceStatus(true);
+      // 포커스와 탭 복귀가 연달아 발생해도 복귀 쿨다운 안에서는 한 번만 조회합니다.
+      void refreshMaintenanceStatus('resume');
       void refreshMaintenanceAccess(true);
     };
     const onVisibility = () => {
       if (document.visibilityState === 'visible') onFocus();
+    };
+    const onStorage = () => {
+      // 다른 탭의 조회 결과를 요청 없이 반영한 뒤 토큰 변경 등 기존 확인을 이어갑니다.
+      void refreshMaintenanceStatus('storage');
+      check();
     };
     check();
     const unsubscribeStatus = subscribeMaintenanceStatus((next, previous) => {
@@ -52,18 +61,18 @@ export default function MaintenanceGate({ children }) {
         (!previous.inProgress ||
           (previous.endAt != null && next.endAt === null))
       ) {
-        void refreshMaintenanceStatus(true);
+        void refreshMaintenanceStatus('force');
       }
     });
     const interval = window.setInterval(check, 1000);
     window.addEventListener('focus', onFocus);
-    window.addEventListener('storage', check);
+    window.addEventListener('storage', onStorage);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       window.clearInterval(interval);
       unsubscribeStatus();
       window.removeEventListener('focus', onFocus);
-      window.removeEventListener('storage', check);
+      window.removeEventListener('storage', onStorage);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
