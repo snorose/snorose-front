@@ -8,8 +8,8 @@ import {
   PasswordInput,
 } from '@/shared/component';
 import { CONFIRM_MODAL_TEXT } from '@/shared/constant';
-import { ModalContext } from '@/shared/context/ModalContext';
-import useAuth from '@/shared/hook/useAuth';
+import { ModalContext } from '@/shared/context';
+import { useAuth } from '@/shared/hook';
 
 import styles from './DeleteAccountPage.module.css';
 

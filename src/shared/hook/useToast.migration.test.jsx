@@ -11,21 +11,19 @@ import {
 import userEvent from '@testing-library/user-event';
 
 import { QUERY_KEY } from '@/shared/constant';
-import { ModalProvider } from '@/shared/context/ModalContext';
-import { ToastProvider } from '@/shared/context/ToastContext';
+import { ModalProvider, ToastProvider } from '@/shared/context';
 import { AppError } from '@/shared/lib';
 
 import { ERROR_CODE } from '@/feature/alert/constant';
 import { PushNotificationManager } from '@/feature/alert/lib';
 import { logout } from '@/feature/auth/apis';
-import CommentInput from '@/feature/comment/component/CommentInput/CommentInput';
+import { CommentInput } from '@/feature/comment/component';
 import { CommentContextProvider } from '@/feature/comment/context/CommentContext';
-import ReviewDownload from '@/feature/exam/component/ReviewDownload/ReviewDownload';
+import { ReviewDownload } from '@/feature/exam/component';
 import { useDeleteExamReviewHandler } from '@/feature/exam/hook/useDeleteExamReviewHandler';
 
-import AlertSettingPage from '@/page/alert/AlertSettingPage/AlertSettingPage';
-import ChangePwPage from '@/page/user/ChangePwPage/ChangePwPage';
-import DeleteAccountPage from '@/page/user/DeleteAccountPage/DeleteAccountPage';
+import { AlertSettingPage } from '@/page/alert';
+import { ChangePwPage, DeleteAccountPage } from '@/page/user';
 
 import {
   deleteExamReview,
@@ -69,7 +67,7 @@ jest.mock('@/shared/component', () => ({
 }));
 jest.mock('@/shared/hook', () => ({
   useToast: jest.requireActual('./useToast').default,
-  useAuth: () => ({ invalidUserInfoQuery: jest.fn() }),
+  useAuth: () => jest.requireActual('./useAuth').default(),
 }));
 jest.mock('@/shared/constant', () => ({
   ...jest.requireActual('@/shared/constant/toast'),
@@ -87,6 +85,28 @@ jest.mock('@/shared/lib', () => ({
 }));
 jest.mock('@/feature/comment/hook', () => ({
   useComment: jest.requireActual('@/feature/comment/hook/useComment').default,
+}));
+jest.mock('@/feature/comment/component', () => ({
+  CommentInput: jest.requireActual(
+    '@/feature/comment/component/CommentInput/CommentInput'
+  ).default,
+}));
+jest.mock('@/feature/exam/component', () => ({
+  ReviewDownload: jest.requireActual(
+    '@/feature/exam/component/ReviewDownload/ReviewDownload'
+  ).default,
+}));
+jest.mock('@/page/alert', () => ({
+  AlertSettingPage: jest.requireActual(
+    '@/page/alert/AlertSettingPage/AlertSettingPage'
+  ).default,
+}));
+jest.mock('@/page/user', () => ({
+  ChangePwPage: jest.requireActual('@/page/user/ChangePwPage/ChangePwPage')
+    .default,
+  DeleteAccountPage: jest.requireActual(
+    '@/page/user/DeleteAccountPage/DeleteAccountPage'
+  ).default,
 }));
 jest.mock('@/feature/alert/component', () => ({
   SettingItem: jest.requireActual(

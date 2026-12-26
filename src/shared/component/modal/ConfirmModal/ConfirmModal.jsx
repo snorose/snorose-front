@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 
 import { DimModalLayout } from '@/shared/component';
-import { ModalContext } from '@/shared/context/ModalContext';
+import { ModalContext } from '@/shared/context';
 
 import styles from './ConfirmModal.module.css';
 
