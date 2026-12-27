@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { IllustrationDefaultProfile } from '@snorose/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { AxiosError } from 'axios';
+import { isAxiosError } from 'axios';
 import type { ChangeEvent } from 'react';
 
 import {
@@ -34,6 +34,41 @@ const VALIDATIONS = Object.freeze({
 
 type MajorSelection = Partial<(typeof MAJORS)[number]>;
 
+type UpdateProfileRequest = {
+  nickname: string;
+  userName?: string;
+  birthday?: string;
+  userProfile?: string;
+  major?: string;
+};
+
+type UpdateProfileResponse = {
+  isSuccess: true;
+  code: number;
+  message: string;
+  result: {
+    encryptedUserId: string;
+    loginId: string;
+    userName: string;
+    nickname: string;
+    birthday: string;
+    email: string;
+    studentNumber: string;
+    major: string;
+    userProfile: string | null;
+    userRoleId: number;
+    balance: number;
+    blacklistType: string | null;
+    blacklistDeadline: string | null;
+  };
+};
+
+type UpdateProfileErrorResponse = {
+  isSuccess: false;
+  code: number;
+  message: string;
+} & Partial<Record<keyof UpdateProfileRequest, string>>;
+
 export default function EditProfilePage() {
   const { userInfo, status } = useAuth();
 
@@ -51,7 +86,7 @@ export default function EditProfilePage() {
   const { toast } = useToast();
 
   const { mutate: updateUserInfoMutate, isPending: isUpdateUserInfoPending } =
-    useMutation({
+    useMutation<UpdateProfileResponse, Error, UpdateProfileRequest>({
       mutationKey: [MUTATION_KEY.updateUserInfo],
       mutationFn: updateUserInfo,
       onSuccess: () => {
@@ -62,17 +97,27 @@ export default function EditProfilePage() {
         toast.success(TOAST.USER.editUserInfo);
         navigate('/my-page');
       },
-      onError: ({ response }: AxiosError<Record<string, string>>) => {
-        const { data } = response;
+      onError: (error) => {
+        if (!isAxiosError<UpdateProfileErrorResponse>(error)) {
+          toast.error(TOAST.ERROR.SERVER);
+          return;
+        }
 
-        toast.error(
-          // data.userProfile ||
-          data.userName ||
-            data.birthday ||
-            data.nickname ||
-            data.major ||
-            data.message
-        );
+        if (!error.response) {
+          toast.error(TOAST.ERROR.NETWORK);
+          return;
+        }
+
+        const data = error.response.data;
+        const message = [
+          data?.userName,
+          data?.birthday,
+          data?.nickname,
+          data?.major,
+          data?.userProfile,
+          data?.message,
+        ].find((value) => typeof value === 'string' && value.trim());
+        toast.error(message ?? TOAST.ERROR.SERVER);
       },
     });
 
@@ -175,8 +220,9 @@ export default function EditProfilePage() {
     ];
 
     updateUserInfoMutate({
-      userName: name,
-      birthday: `${year}-${month}-${day}`,
+      ...(disabledPrivateUserInfoInput
+        ? {}
+        : { userName: name, birthday: `${year}-${month}-${day}` }),
       nickname,
       userProfile: profileImage || undefined,
       major: major.name || undefined,
