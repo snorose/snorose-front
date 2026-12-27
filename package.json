@@ -6,7 +6,7 @@
     "start": "craco start",
     "build:app": "craco build",
     "build:prod": "REACT_APP_ENV=production npm run build:app && npm run sentry:sourcemaps",
-    "build:stage": "REACT_APP_SERVER_DOMAIN=https://stage.snorose.com REACT_APP_ENV=stage npm run build:app",
+    "build:stage": "REACT_APP_SERVER_DOMAIN=https://staging.snorose.com REACT_APP_ENV=stage npm run build:app",
     "build": "if [ \"$CF_PAGES_BRANCH\" = \"stage\" ]; then npm run build:stage; else npm run build:prod; fi",
     "sentry:sourcemaps": "sentry-cli sourcemaps inject ./build && sentry-cli sourcemaps upload ./build && rimraf ./build/**/*.map",
     "lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\"",
