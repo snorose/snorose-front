@@ -1,29 +1,4 @@
 .container {
-  min-height: 100dvh;
-  padding-top: var(--default-appbar-height);
-  background-color: var(--white-2);
-}
-
-.reportType {
-  margin-right: 1rem;
-  font: var(--text-body-2-reg);
-  color: var(--grey-3-1);
-}
-
-/* line */
-.dropdown {
-  border-bottom: 0.5px solid var(--grey-3-1);
-}
-
-/* form */
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.8rem;
-}
-
-/* file */
-.fileContainer {
   display: flex;
   flex-direction: column;
   gap: 1rem;

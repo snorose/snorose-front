@@ -1,15 +1,21 @@
 import { useContext, useState } from 'react';
 
-import { ConfirmModal } from '@/shared/component';
+import {
+  ConfirmModal,
+  DropdownBlue,
+  TextareaFieldBlue,
+  TextFieldBlue,
+} from '@/shared/component';
 import { CONFIRM_MODAL_TEXT } from '@/shared/constant';
 import { ModalContext } from '@/shared/context/ModalContext';
 
 import { mapFileToAttachment } from '@/feature/attachment/lib';
-import { Attachment, UploadFile } from '@/feature/attachment/types';
+import { UploadFile } from '@/feature/attachment/types';
+import { FileContainer } from '@/feature/support/component';
 import { INQUIRY_PLACEHOLDERS } from '@/feature/support/constant';
 import { INQUIRY_OPTIONS } from '@/feature/support/data';
 import useInquiryCreate from '@/feature/support/hook/useInquiryCreate';
-import { SupportFormView } from '@/feature/support/ui';
+import { FileUploadSection, SupportLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 
@@ -21,27 +27,66 @@ export default function WriteInquiryPage() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [selectedOption, setSelectedOption] = useState<Option | undefined>();
-  const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [files, setFiles] = useState<UploadFile[]>([]);
+
+  const handleRemoveFile = (targetId: string) =>
+    setFiles((prev) => prev.filter((file) => file.id !== targetId));
 
   return (
     <>
-      <SupportFormView
-        title={title}
-        content={content}
-        selectedOption={selectedOption}
-        attachments={attachments}
-        files={files}
-        setTitle={setTitle}
-        setContent={setContent}
-        setSelectedOption={setSelectedOption}
-        setAttachments={setAttachments}
-        setFiles={setFiles}
-        options={INQUIRY_OPTIONS}
-        contentLabel={'문의 내용'}
-        placeholders={INQUIRY_PLACEHOLDERS}
-        modalId='confirm-inquiry-write'
-      />
+      <SupportLayout
+        dropdown={
+          <DropdownBlue>
+            <DropdownBlue.Trigger>
+              {selectedOption?.label ?? INQUIRY_PLACEHOLDERS.dropdown}
+            </DropdownBlue.Trigger>
+
+            <DropdownBlue.Menu>
+              {INQUIRY_OPTIONS.map((option) => (
+                <DropdownBlue.Item
+                  key={option.key}
+                  id={option.key}
+                  selected={selectedOption?.key === option.key}
+                  onClick={() => setSelectedOption(option)}
+                >
+                  {option.label}
+                </DropdownBlue.Item>
+              ))}
+            </DropdownBlue.Menu>
+          </DropdownBlue>
+        }
+        onSubmit={() => {
+          setModal({ id: 'confirm-inquiry-write', type: null });
+        }}
+        disabled={!selectedOption || !title.trim() || !content.trim()}
+      >
+        <TextFieldBlue required>
+          <TextFieldBlue.Label>제목</TextFieldBlue.Label>
+          <TextFieldBlue.Input
+            placeholder={INQUIRY_PLACEHOLDERS.title}
+            value={title}
+            onChange={(next) => setTitle(next)}
+          />
+        </TextFieldBlue>
+
+        <TextareaFieldBlue required>
+          <TextareaFieldBlue.Label>문의 내용</TextareaFieldBlue.Label>
+          <TextareaFieldBlue.Input
+            placeholder={INQUIRY_PLACEHOLDERS.content}
+            value={content}
+            onChange={(next) => setContent(next)}
+            minRows={5}
+            maxRows={10}
+          />
+        </TextareaFieldBlue>
+
+        <FileUploadSection
+          currentFileCount={files.length}
+          setFiles={setFiles}
+        />
+
+        <FileContainer files={files} handleRemoveFile={handleRemoveFile} />
+      </SupportLayout>
 
       {modal.id === 'confirm-inquiry-write' && (
         <ConfirmModal

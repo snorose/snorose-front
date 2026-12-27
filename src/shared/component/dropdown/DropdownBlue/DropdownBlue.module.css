@@ -1,6 +1,5 @@
 .container {
   position: relative;
-  margin: 0 var(--default-margin);
 }
 
 .trigger {
