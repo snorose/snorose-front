@@ -1,9 +1,8 @@
 .container {
-  margin: 0 var(--default-margin);
-
   display: flex;
-  align-items: center;
   gap: 1.2rem;
+  align-items: center;
+  margin: 0 var(--default-margin);
 
   &:hover {
     cursor: pointer;
@@ -12,52 +11,56 @@
 
 .srOnly {
   position: absolute;
+
   width: 1px;
   height: 1px;
+
   padding: 0;
   margin: -1px;
+
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+
   border: 0;
+
+  clip: rect(0, 0, 0, 0);
 }
 
 /* left */
 .left {
-  flex-shrink: 0;
-
   display: flex;
-  align-items: center;
+  flex-shrink: 0;
   gap: 0.8rem;
-
+  align-items: center;
   font: var(--text-headline-2-med);
   color: var(--grey-4);
 }
 
 /* right */
 .right {
-  flex: 1;
-  overflow: hidden;
-
-  padding: 0 1.3rem;
-  height: 4rem;
-
   display: flex;
+
+  flex: 1;
+
   align-items: center;
 
-  border-radius: 0.5rem;
-  border: 1px solid var(--blue-2);
-  background-color: var(--blue-0);
+  height: 4rem;
+
+  padding: 0 1.3rem;
+
+  overflow: hidden;
 
   font: var(--text-body-1-reg);
+
+  background-color: transparent;
+  border: 1px solid var(--blue-2);
+  border-radius: 0.5rem;
 }
 
 .fileName {
   width: 100%;
-
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-
   text-decoration: underline;
 }
 

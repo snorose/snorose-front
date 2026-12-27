@@ -85,7 +85,7 @@ export default function SupportFormView({
 
   return (
     <div className={styles.container}>
-      <CloseAppBar backgroundColor={'#eaf5fd'}>
+      <CloseAppBar backgroundColor={'#fbfdff'}>
         <SubmitButton
           onClick={() => {
             setModal({ id: modalId, type: null });
