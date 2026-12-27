@@ -5,6 +5,7 @@ import styles from './TextareaFieldBlue.module.css';
 
 interface FieldContextType {
   id: string;
+  required: boolean;
 }
 
 interface TextareaProps {
@@ -29,22 +30,29 @@ const useFieldContext = () => {
   return context;
 };
 
-function TextareaFieldBlue({ children }: { children: React.ReactNode }) {
+function TextareaFieldBlue({
+  required = false,
+  children,
+}: {
+  required?: boolean;
+  children: React.ReactNode;
+}) {
   const id = useId();
 
   return (
-    <FieldContext.Provider value={{ id }}>
+    <FieldContext.Provider value={{ id, required }}>
       <div className={styles.field}>{children}</div>
     </FieldContext.Provider>
   );
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  const { id } = useFieldContext();
+  const { id, required } = useFieldContext();
 
   return (
     <label className={styles.label} htmlFor={id}>
       {children}
+      {required && <span className={styles.required}></span>}
     </label>
   );
 }
@@ -57,7 +65,7 @@ function Input({
   minRows = 5,
   maxRows = 10,
 }: TextareaProps) {
-  const { id } = useFieldContext();
+  const { id, required } = useFieldContext();
 
   return (
     <div className={styles.textarea}>
@@ -69,6 +77,7 @@ function Input({
         maxLength={maxLength}
         minRows={minRows}
         maxRows={maxRows}
+        aria-required={required}
       />
       <div>
         {value.length}/{maxLength}
