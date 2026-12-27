@@ -4,6 +4,7 @@ import styles from './TextFieldBlue.module.css';
 
 interface FieldContextType {
   id: string;
+  required: boolean;
 }
 
 const FieldContext = createContext<FieldContextType | undefined>(undefined);
@@ -18,22 +19,29 @@ const useFieldContext = () => {
   return context;
 };
 
-function TextFieldBlue({ children }: { children: React.ReactNode }) {
+function TextFieldBlue({
+  required = false,
+  children,
+}: {
+  required?: boolean;
+  children: React.ReactNode;
+}) {
   const id = useId();
 
   return (
-    <FieldContext.Provider value={{ id }}>
+    <FieldContext.Provider value={{ id, required }}>
       <div className={styles.field}>{children}</div>
     </FieldContext.Provider>
   );
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  const { id } = useFieldContext();
+  const { id, required } = useFieldContext();
 
   return (
     <label className={styles.label} htmlFor={id}>
       {children}
+      {required && <span className={styles.required}></span>}
     </label>
   );
 }
