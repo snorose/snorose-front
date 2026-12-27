@@ -12,12 +12,12 @@ import { ModalContext } from '@/shared/context/ModalContext';
 
 import { mapFileToAttachment } from '@/feature/attachment/lib';
 import { Attachment, UploadFile } from '@/feature/attachment/types';
-import { FileContainer } from '@/feature/support/component';
+import { FileContainer, FileUploadSection } from '@/feature/support/component';
 import { INQUIRY_PLACEHOLDERS } from '@/feature/support/constant';
 import { INQUIRY_OPTIONS } from '@/feature/support/data';
 import useInquiryUpdate from '@/feature/support/hook/useInquiryUpdate';
 import type { InquiryReadResponse } from '@/feature/support/types';
-import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
+import { SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 

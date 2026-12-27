@@ -11,11 +11,11 @@ import { ModalContext } from '@/shared/context/ModalContext';
 
 import { mapFileToAttachment } from '@/feature/attachment/lib';
 import { UploadFile } from '@/feature/attachment/types';
-import { FileContainer } from '@/feature/support/component';
+import { FileContainer, FileUploadSection } from '@/feature/support/component';
 import { INQUIRY_PLACEHOLDERS } from '@/feature/support/constant';
 import { INQUIRY_OPTIONS } from '@/feature/support/data';
 import useInquiryCreate from '@/feature/support/hook/useInquiryCreate';
-import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
+import { SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 

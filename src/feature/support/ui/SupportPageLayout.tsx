@@ -1,7 +1,7 @@
 import { CloseAppBar, Profile } from '@/shared/component';
 import { useAuth } from '@/shared/hook';
 
-import { SubmitButton } from '@/feature/support/ui';
+import { SubmitButton } from '@/feature/support/component';
 
 import styles from './SupportPageLayout.module.css';
 

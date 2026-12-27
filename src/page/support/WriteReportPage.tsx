@@ -12,7 +12,7 @@ import { ModalContext } from '@/shared/context/ModalContext';
 
 import { mapFileToAttachment } from '@/feature/attachment/lib';
 import { UploadFile } from '@/feature/attachment/types';
-import { FileContainer } from '@/feature/support/component';
+import { FileContainer, FileUploadSection } from '@/feature/support/component';
 import {
   REPORT_PLACEHOLDERS,
   REPORT_SUB_GROUP_TAG,
@@ -23,7 +23,7 @@ import {
   ReportSubGroup,
 } from '@/feature/support/data';
 import useReportCreate from '@/feature/support/hook/useReportCreate';
-import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
+import { SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 
