@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/static/*",
+    "/fonts/*",
+    "/logos/*",
+    "/ads.txt",
+    "/asset-manifest.json",
+    "/favicon.ico",
+    "/firebase-messaging-sw.js",
+    "/manifest.json",
+    "/mockServiceWorker.js",
+    "/og-image.png"
+  ]
+}
