@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { IllustrationDefaultProfile } from '@snorose/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
+import type { ChangeEvent } from 'react';
 
 import {
   ActionButton,
@@ -30,15 +32,15 @@ const VALIDATIONS = Object.freeze({
   EMOJI: /[\uD83C-\uDBFF\uDC00-\uDFFF]+/g,
 });
 
-export default function EditProfilePage() {
-  const { userInfo, status } = useAuth({
-    isRequiredAuth: true,
-  });
+type MajorSelection = Partial<(typeof MAJORS)[number]>;
 
-  const [profileImage, setProfileImage] = useState(null);
+export default function EditProfilePage() {
+  const { userInfo, status } = useAuth();
+
+  const [profileImage, setProfileImage] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [nickname, setNickname] = useState('');
-  const [major, setMajor] = useState({});
+  const [major, setMajor] = useState<MajorSelection>({});
   const [nameError, setNameError] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [birthDateError, setBirthDateError] = useState('');
@@ -51,7 +53,7 @@ export default function EditProfilePage() {
   const { mutate: updateUserInfoMutate, isPending: isUpdateUserInfoPending } =
     useMutation({
       mutationKey: [MUTATION_KEY.updateUserInfo],
-      mutationFn: (body) => updateUserInfo(body),
+      mutationFn: updateUserInfo,
       onSuccess: () => {
         queryClient.invalidateQueries({
           queryKey: [QUERY_KEY.userInfo],
@@ -60,7 +62,7 @@ export default function EditProfilePage() {
         toast.success(TOAST.USER.editUserInfo);
         navigate('/my-page');
       },
-      onError: ({ response }) => {
+      onError: ({ response }: AxiosError<Record<string, string>>) => {
         const { data } = response;
 
         toast.error(
@@ -84,8 +86,8 @@ export default function EditProfilePage() {
     );
   }, [userInfo]);
 
-  const handleNameChange = (e) => {
-    const value = e.target.value;
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.currentTarget.value;
     setName(value);
 
     if (
@@ -103,8 +105,8 @@ export default function EditProfilePage() {
     }
   };
 
-  const handleNicknameChange = (e) => {
-    const value = e.target.value;
+  const handleNicknameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.currentTarget.value;
     setNickname(value);
 
     if (
@@ -122,15 +124,15 @@ export default function EditProfilePage() {
     }
   };
 
-  const handleProfileImageChange = (e) => {
-    const file = e.target.files[0];
+  const handleProfileImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
     if (file) {
       setProfileImage(URL.createObjectURL(file));
     }
   };
 
-  const handleBirthDateChange = (e) => {
-    const input = e.target;
+  const handleBirthDateChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.currentTarget;
     let value = input.value.replace(/[^0-9]/g, '');
 
     if (value.length > 8) {
@@ -162,7 +164,7 @@ export default function EditProfilePage() {
       setBirthDateError('');
     }
 
-    setBirthDate(e.target.value);
+    setBirthDate(e.currentTarget.value);
   };
 
   const handleSubmitButtonClick = () => {
@@ -182,7 +184,7 @@ export default function EditProfilePage() {
   };
 
   useEffect(() => {
-    if (userInfo === undefined) {
+    if (status !== 'authenticated' || userInfo === undefined) {
       return;
     }
 
@@ -196,7 +198,7 @@ export default function EditProfilePage() {
       id: major,
       name: major,
     });
-  }, [userInfo]);
+  }, [status, userInfo]);
 
   if (status === 'loading') {
     return <div>loading...</div>;
@@ -210,7 +212,7 @@ export default function EditProfilePage() {
     <main className={styles.editInfoPage}>
       <header className={styles.topContainer}>
         <div>
-          <BackAppBar notFixed />
+          <BackAppBar title='' notFixed />
         </div>
         <div className={styles.submitBtn}>
           <ActionButton
@@ -293,7 +295,7 @@ export default function EditProfilePage() {
             </div>
 
             <div className={styles.infoWrapper}>
-              <CategoryFieldset title='전공' required>
+              <CategoryFieldset title='전공'>
                 <Dropdown
                   options={MAJORS}
                   select={major}

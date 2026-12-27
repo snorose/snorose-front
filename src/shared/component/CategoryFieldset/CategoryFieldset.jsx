@@ -1,5 +1,14 @@
 import styles from './CategoryFieldset.module.css';
 
+/**
+ * @param {{
+ *   title: string,
+ *   hasCheckbox?: boolean,
+ *   checked?: boolean,
+ *   setFn?: (checked: boolean) => void,
+ *   children: import('react').ReactNode
+ * }} props
+ */
 export default function CategoryFieldset({
   title,
   hasCheckbox,
