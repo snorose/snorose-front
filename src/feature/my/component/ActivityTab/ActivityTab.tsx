@@ -2,8 +2,17 @@ import { Link } from 'react-router-dom';
 
 import { IconChevronRight } from '@snorose/icons';
 
+import { ROLE } from '@/shared/constant';
+
+import type { MyPageUserInfo } from '@/feature/my/types';
+
 import styles from './ActivityTab.module.css';
-const ActivityTab = ({ userInfo }) => {
+
+type ActivityTabProps = {
+  userInfo: Pick<MyPageUserInfo, 'userRoleId'>;
+};
+
+const ActivityTab = ({ userInfo }: ActivityTabProps) => {
   return (
     <>
       <div className={styles.infoWrapper}>
@@ -55,7 +64,7 @@ const ActivityTab = ({ userInfo }) => {
           </div>
         </Link>
 
-        {userInfo.userRoleId === 4 && (
+        {userInfo.userRoleId === ROLE.admin && (
           <Link to={'/commerce/pickup-display'}>
             <div className={styles.direct}>
               <div className={styles.text}>
