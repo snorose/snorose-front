@@ -16,11 +16,14 @@ const TABS = [
   { id: 'account', name: '계정 정보' },
   { id: 'activity', name: '내 활동' },
   { id: 'policy', name: '이용 안내' },
-];
+] as const;
 
 export default function MyPage() {
   const { userInfo, status } = useAuth();
-  const { TabView, changeTabView, currentTabViewId } = useTabView('account');
+  const { TabView, changeTabView, currentTabViewId } = useTabView(
+    TABS,
+    'account'
+  );
 
   if (status === 'loading') {
     return <div>Loading...</div>;
