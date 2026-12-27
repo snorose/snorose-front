@@ -65,7 +65,7 @@ function Input({
   minRows = 5,
   maxRows = 10,
 }: TextareaProps) {
-  const { id } = useFieldContext();
+  const { id, required } = useFieldContext();
 
   return (
     <div className={styles.textarea}>
@@ -77,6 +77,7 @@ function Input({
         maxLength={maxLength}
         minRows={minRows}
         maxRows={maxRows}
+        aria-required={required}
       />
       <div>
         {value.length}/{maxLength}

@@ -55,7 +55,7 @@ function Input({
   value: string;
   onChange: (next: string) => void;
 }) {
-  const { id } = useFieldContext();
+  const { id, required } = useFieldContext();
 
   return (
     <input
@@ -65,6 +65,7 @@ function Input({
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
+      aria-required={required}
     />
   );
 }
