@@ -3,18 +3,18 @@ import { useAuth } from '@/shared/hook';
 
 import { SubmitButton } from '@/feature/support/ui';
 
-import styles from './SupportLayout.module.css';
+import styles from './SupportPageLayout.module.css';
 
 type SupportFormViewProps = {
   disabled: boolean;
-  onSubmit: () => void;
+  onClick: () => void;
   dropdown: React.ReactNode;
   children: React.ReactNode;
 };
 
-export default function SupportLayout({
+export default function SupportPageLayout({
   disabled,
-  onSubmit,
+  onClick,
   dropdown,
   children,
 }: SupportFormViewProps) {
@@ -27,7 +27,7 @@ export default function SupportLayout({
   return (
     <div className={styles.container}>
       <CloseAppBar backgroundColor={'#fbfdff'}>
-        <SubmitButton onClick={onSubmit} disabled={disabled}>
+        <SubmitButton onClick={onClick} disabled={disabled}>
           등록
         </SubmitButton>
       </CloseAppBar>

@@ -17,7 +17,7 @@ import { INQUIRY_PLACEHOLDERS } from '@/feature/support/constant';
 import { INQUIRY_OPTIONS } from '@/feature/support/data';
 import useInquiryUpdate from '@/feature/support/hook/useInquiryUpdate';
 import type { InquiryReadResponse } from '@/feature/support/types';
-import { FileUploadSection, SupportLayout } from '@/feature/support/ui';
+import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 
@@ -65,7 +65,7 @@ export default function EditInquiryPage() {
 
   return (
     <>
-      <SupportLayout
+      <SupportPageLayout
         dropdown={
           <DropdownBlue>
             <DropdownBlue.Trigger>
@@ -86,7 +86,7 @@ export default function EditInquiryPage() {
             </DropdownBlue.Menu>
           </DropdownBlue>
         }
-        onSubmit={() => {
+        onClick={() => {
           setModal({ id: 'confirm-inquiry-update', type: null });
         }}
         disabled={!selectedOption || !title.trim() || !content.trim()}
@@ -122,7 +122,7 @@ export default function EditInquiryPage() {
           handleRemoveAttachment={handleRemoveAttachment}
           handleRemoveFile={handleRemoveFile}
         />
-      </SupportLayout>
+      </SupportPageLayout>
 
       {modal.id === 'confirm-inquiry-update' && (
         <ConfirmModal

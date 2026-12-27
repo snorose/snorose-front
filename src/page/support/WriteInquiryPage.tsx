@@ -15,7 +15,7 @@ import { FileContainer } from '@/feature/support/component';
 import { INQUIRY_PLACEHOLDERS } from '@/feature/support/constant';
 import { INQUIRY_OPTIONS } from '@/feature/support/data';
 import useInquiryCreate from '@/feature/support/hook/useInquiryCreate';
-import { FileUploadSection, SupportLayout } from '@/feature/support/ui';
+import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 
@@ -34,7 +34,7 @@ export default function WriteInquiryPage() {
 
   return (
     <>
-      <SupportLayout
+      <SupportPageLayout
         dropdown={
           <DropdownBlue>
             <DropdownBlue.Trigger>
@@ -55,7 +55,7 @@ export default function WriteInquiryPage() {
             </DropdownBlue.Menu>
           </DropdownBlue>
         }
-        onSubmit={() => {
+        onClick={() => {
           setModal({ id: 'confirm-inquiry-write', type: null });
         }}
         disabled={!selectedOption || !title.trim() || !content.trim()}
@@ -86,7 +86,7 @@ export default function WriteInquiryPage() {
         />
 
         <FileContainer files={files} handleRemoveFile={handleRemoveFile} />
-      </SupportLayout>
+      </SupportPageLayout>
 
       {modal.id === 'confirm-inquiry-write' && (
         <ConfirmModal

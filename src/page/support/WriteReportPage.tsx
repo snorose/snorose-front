@@ -23,7 +23,7 @@ import {
   ReportSubGroup,
 } from '@/feature/support/data';
 import useReportCreate from '@/feature/support/hook/useReportCreate';
-import { FileUploadSection, SupportLayout } from '@/feature/support/ui';
+import { FileUploadSection, SupportPageLayout } from '@/feature/support/ui';
 
 import { Option } from '@/types';
 
@@ -48,7 +48,7 @@ export default function WriteReportPage() {
 
   return (
     <>
-      <SupportLayout
+      <SupportPageLayout
         dropdown={
           <DropdownBlue>
             <DropdownBlue.Trigger>
@@ -72,7 +72,7 @@ export default function WriteReportPage() {
             </DropdownBlue.Menu>
           </DropdownBlue>
         }
-        onSubmit={() => {
+        onClick={() => {
           setModal({ id: 'confirm-report-write', type: null });
         }}
         disabled={!selectedOption || !title.trim() || !content.trim()}
@@ -103,7 +103,7 @@ export default function WriteReportPage() {
         />
 
         <FileContainer files={files} handleRemoveFile={handleRemoveFile} />
-      </SupportLayout>
+      </SupportPageLayout>
 
       {modal.id === 'confirm-report-write' && (
         <ConfirmModal
