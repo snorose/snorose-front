@@ -22,7 +22,7 @@
 
   outline: none;
 
-  background-color: var(--blue-0);
+  background-color: transparent;
   border: 1px solid var(--blue-2);
   border-radius: 0.5rem;
 
