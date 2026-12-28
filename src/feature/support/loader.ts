@@ -1,8 +1,15 @@
-import { json, LoaderFunctionArgs } from 'react-router-dom';
+import type { LoaderFunctionArgs } from 'react-router-dom';
 
 import { isMaintenanceBlockedError } from '@/feature/maintenance/access';
 import { readInquiry } from '@/feature/support/api';
 import { REPORT_SUB_GROUP, ReportSubGroup } from '@/feature/support/data';
+
+function forbiddenInquiryResponse(code: unknown) {
+  return new Response(JSON.stringify({ code }), {
+    status: 403,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+}
 
 export function validateReportWriteLoader({ params }: LoaderFunctionArgs) {
   const { reportType } = params;
@@ -24,7 +31,7 @@ export const inquiryEditLoader = async ({ params }: LoaderFunctionArgs) => {
     const post = await readInquiry(inquiryId);
 
     if (post.status === 'COMPLETED') {
-      throw json({ code: 6102 }, { status: 403 });
+      throw forbiddenInquiryResponse(6102);
     }
 
     return post;
@@ -38,7 +45,7 @@ export const inquiryEditLoader = async ({ params }: LoaderFunctionArgs) => {
 
     switch (status) {
       case 403:
-        throw json({ code }, { status: 403 });
+        throw forbiddenInquiryResponse(code);
       case 404:
         throw new Response('Not Found', { status: 404 });
       default:
