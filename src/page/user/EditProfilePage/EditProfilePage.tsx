@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { IllustrationDefaultProfile } from '@snorose/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
+import type { ChangeEvent } from 'react';
 
 import {
   ActionButton,
@@ -23,35 +25,63 @@ import { updateUserInfo } from '@/apis';
 
 import styles from './EditProfilePage.module.css';
 
-const VALIDATIONS = Object.freeze({
-  NAME: /^[a-zA-Z가-힣\s]*$/,
-  NICKNAME: /^[a-zA-Z가-힣ㄱ-ㅎ0-9]*$/,
-  SPECIAL_CHAR: /[!@#\$%\^\&*\)\(+=._-]/,
-  EMOJI: /[\uD83C-\uDBFF\uDC00-\uDFFF]+/g,
-});
+const NAME_PATTERN = /^[a-zA-Z가-힣 ]{2,30}$/;
+const NICKNAME_PATTERN = /^[a-zA-Z가-힣ㄱ-ㅎ0-9]{2,20}$/;
+
+type MajorSelection = Partial<(typeof MAJORS)[number]>;
+
+type UpdateProfileRequest = {
+  nickname: string;
+  userName?: string;
+  birthday?: string;
+  userProfile?: string;
+  major?: string;
+};
+
+type UpdateProfileResponse = {
+  isSuccess: true;
+  code: number;
+  message: string;
+  result: {
+    encryptedUserId: string;
+    loginId: string;
+    userName: string;
+    nickname: string;
+    birthday: string;
+    email: string;
+    studentNumber: string;
+    major: string;
+    userProfile: string | null;
+    userRoleId: number;
+    balance: number;
+    blacklistType: string | null;
+    blacklistDeadline: string | null;
+  };
+};
+
+type UpdateProfileErrorResponse = {
+  isSuccess: false;
+  code: number;
+  message: string;
+} & Partial<Record<keyof UpdateProfileRequest, string>>;
 
 export default function EditProfilePage() {
-  const { userInfo, status } = useAuth({
-    isRequiredAuth: true,
-  });
+  const { userInfo, status } = useAuth();
 
-  const [profileImage, setProfileImage] = useState(null);
+  const [profileImage, setProfileImage] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [nickname, setNickname] = useState('');
-  const [major, setMajor] = useState({});
-  const [nameError, setNameError] = useState('');
+  const [major, setMajor] = useState<MajorSelection>({});
   const [birthDate, setBirthDate] = useState('');
-  const [birthDateError, setBirthDateError] = useState('');
-  const [nicknameError, setNicknameError] = useState('');
 
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { toast } = useToast();
 
   const { mutate: updateUserInfoMutate, isPending: isUpdateUserInfoPending } =
-    useMutation({
+    useMutation<UpdateProfileResponse, Error, UpdateProfileRequest>({
       mutationKey: [MUTATION_KEY.updateUserInfo],
-      mutationFn: (body) => updateUserInfo(body),
+      mutationFn: updateUserInfo,
       onSuccess: () => {
         queryClient.invalidateQueries({
           queryKey: [QUERY_KEY.userInfo],
@@ -60,17 +90,27 @@ export default function EditProfilePage() {
         toast.success(TOAST.USER.editUserInfo);
         navigate('/my-page');
       },
-      onError: ({ response }) => {
-        const { data } = response;
+      onError: (error) => {
+        if (!isAxiosError<UpdateProfileErrorResponse>(error)) {
+          toast.error(TOAST.ERROR.SERVER);
+          return;
+        }
 
-        toast.error(
-          // data.userProfile ||
-          data.userName ||
-            data.birthday ||
-            data.nickname ||
-            data.major ||
-            data.message
-        );
+        if (!error.response) {
+          toast.error(TOAST.ERROR.NETWORK);
+          return;
+        }
+
+        const data = error.response.data;
+        const message = [
+          data?.userName,
+          data?.birthday,
+          data?.nickname,
+          data?.major,
+          data?.userProfile,
+          data?.message,
+        ].find((value) => typeof value === 'string' && value.trim());
+        toast.error(message ?? TOAST.ERROR.SERVER);
       },
     });
 
@@ -84,97 +124,57 @@ export default function EditProfilePage() {
     );
   }, [userInfo]);
 
-  const handleNameChange = (e) => {
-    const value = e.target.value;
-    setName(value);
-
-    if (
-      !VALIDATIONS.NAME.test(value) ||
-      value.length < 2 ||
-      value.length > 10 ||
-      VALIDATIONS.SPECIAL_CHAR.test(value) ||
-      VALIDATIONS.EMOJI.test(value)
-    ) {
-      setNameError(
-        '영어 대소문자, 한글만 가능하며, 2자 이상 10자 이하로 작성해주세요.'
-      );
-    } else {
-      setNameError('');
-    }
-  };
-
-  const handleNicknameChange = (e) => {
-    const value = e.target.value;
-    setNickname(value);
-
-    if (
-      !VALIDATIONS.NICKNAME.test(value) ||
-      value.length < 2 ||
-      value.length > 30 ||
-      VALIDATIONS.SPECIAL_CHAR.test(value) ||
-      VALIDATIONS.EMOJI.test(value)
-    ) {
-      setNicknameError(
-        '특수문자, 띄어쓰기를 제외한 2자 이상 30자 이하로 작성해주세요'
-      );
-    } else {
-      setNicknameError('');
-    }
-  };
-
-  const handleProfileImageChange = (e) => {
-    const file = e.target.files[0];
+  const handleProfileImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
     if (file) {
       setProfileImage(URL.createObjectURL(file));
     }
   };
 
-  const handleBirthDateChange = (e) => {
-    const input = e.target;
-    let value = input.value.replace(/[^0-9]/g, '');
+  const [year, month, day] = [
+    birthDate.slice(0, 4),
+    birthDate.slice(4, 6),
+    birthDate.slice(6, 8),
+  ];
+  const parsedBirthDate = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
+  const isBirthDateValid =
+    birthDate.length === 8 &&
+    parsedBirthDate.getFullYear() === Number(year) &&
+    parsedBirthDate.getMonth() + 1 === Number(month) &&
+    parsedBirthDate.getDate() === Number(day);
+  const isNameValid = NAME_PATTERN.test(name.trim());
+  const isNicknameValid = NICKNAME_PATTERN.test(nickname);
+  const canSubmit =
+    !isUpdateUserInfoPending &&
+    isNicknameValid &&
+    (disabledPrivateUserInfoInput || (isNameValid && isBirthDateValid));
 
-    if (value.length > 8) {
-      value = value.slice(0, 8);
-    }
-
-    input.value = value;
-
-    if (value.length === 8) {
-      const year = parseInt(value.slice(0, 4), 10);
-      const month = parseInt(value.slice(4, 6), 10);
-      const day = parseInt(value.slice(6, 8), 10);
-
-      const date = new Date(year, month - 1, day);
-      if (
-        date.getFullYear() !== year ||
-        date.getMonth() + 1 !== month ||
-        date.getDate() !== day
-      ) {
-        setBirthDateError('유효하지 않은 생년월일입니다.');
-      } else {
-        setBirthDateError('');
-      }
-    } else if (value.length > 0 && value.length < 8) {
-      setBirthDateError(
-        '생년월일 형식이 올바르지 않습니다. YYYYMMDD 형식으로 입력해주세요.'
-      );
-    } else {
-      setBirthDateError('');
-    }
-
-    setBirthDate(e.target.value);
-  };
+  const nameError =
+    !disabledPrivateUserInfoInput && name && !isNameValid
+      ? '이름은 영문 또는 한글로 2자 이상 30자 이하로 작성해주세요.'
+      : '';
+  const birthDateError =
+    !disabledPrivateUserInfoInput && birthDate && !isBirthDateValid
+      ? '유효한 생년월일을 YYYYMMDD 형식으로 입력해주세요.'
+      : '';
+  const nicknameError =
+    nickname && !isNicknameValid
+      ? '닉네임은 특수문자와 띄어쓰기를 제외한 2자 이상 20자 이하로 작성해주세요.'
+      : '';
 
   const handleSubmitButtonClick = () => {
-    const [year, month, day] = [
-      birthDate.slice(0, 4),
-      birthDate.slice(4, 6),
-      birthDate.slice(6, 8),
-    ];
+    if (!canSubmit) {
+      return;
+    }
 
     updateUserInfoMutate({
-      userName: name,
-      birthday: `${year}-${month}-${day}`,
+      ...(disabledPrivateUserInfoInput
+        ? {}
+        : { userName: name.trim(), birthday: `${year}-${month}-${day}` }),
       nickname,
       userProfile: profileImage || undefined,
       major: major.name || undefined,
@@ -182,21 +182,21 @@ export default function EditProfilePage() {
   };
 
   useEffect(() => {
-    if (userInfo === undefined) {
+    if (status !== 'authenticated' || userInfo === undefined) {
       return;
     }
 
     const { userProfile, userName, birthday, nickname, major } = userInfo;
 
-    setProfileImage(userProfile);
-    setName(userName);
-    setBirthDate(birthday.replaceAll('-', ''));
-    setNickname(nickname);
+    setProfileImage(userProfile ?? null);
+    setName(userName ?? '');
+    setBirthDate(birthday?.replaceAll('-', '') ?? '');
+    setNickname(nickname ?? '');
     setMajor({
       id: major,
       name: major,
     });
-  }, [userInfo]);
+  }, [status, userInfo]);
 
   if (status === 'loading') {
     return <div>loading...</div>;
@@ -210,12 +210,12 @@ export default function EditProfilePage() {
     <main className={styles.editInfoPage}>
       <header className={styles.topContainer}>
         <div>
-          <BackAppBar notFixed />
+          <BackAppBar title='' notFixed />
         </div>
         <div className={styles.submitBtn}>
           <ActionButton
             type='button'
-            disabled={isUpdateUserInfoPending}
+            disabled={!canSubmit}
             onClick={handleSubmitButtonClick}
           >
             완료
@@ -256,7 +256,7 @@ export default function EditProfilePage() {
                 placeholder='이름을 입력하세요'
                 value={name}
                 disabled={disabledPrivateUserInfoInput}
-                onChange={handleNameChange}
+                onChange={(event) => setName(event.currentTarget.value)}
               />
               {nameError && <p className={styles.errorMessage}>{nameError}</p>}
             </div>
@@ -267,13 +267,20 @@ export default function EditProfilePage() {
                 type='text'
                 className={`${styles.inputText} ${birthDateError ? styles.errorInputText : ''}`}
                 placeholder='20020101'
-                maxLength={12}
-                value={birthDate.replaceAll('-', '')}
-                pattern='\d{4}\.\d{2}\.\d{2}'
+                maxLength={8}
+                value={birthDate}
+                pattern='[0-9]{8}'
                 title='형식: YYYYMMDD (예: 19060522)'
                 disabled={disabledPrivateUserInfoInput}
-                onChange={handleBirthDateChange}
+                onChange={(event) =>
+                  setBirthDate(
+                    event.currentTarget.value.replace(/[^0-9]/g, '').slice(0, 8)
+                  )
+                }
               />
+              {birthDateError && (
+                <p className={styles.errorMessage}>{birthDateError}</p>
+              )}
             </div>
 
             <div className={styles.infoWrapper}>
@@ -284,7 +291,7 @@ export default function EditProfilePage() {
                   className={`${styles.inputText} ${nicknameError ? styles.errorInputText : ''}`}
                   placeholder='닉네임을 입력하세요'
                   value={nickname}
-                  onChange={handleNicknameChange}
+                  onChange={(event) => setNickname(event.currentTarget.value)}
                 />
                 {nicknameError && (
                   <p className={styles.errorMessage}>{nicknameError}</p>
@@ -293,7 +300,7 @@ export default function EditProfilePage() {
             </div>
 
             <div className={styles.infoWrapper}>
-              <CategoryFieldset title='전공' required>
+              <CategoryFieldset title='전공'>
                 <Dropdown
                   options={MAJORS}
                   select={major}
