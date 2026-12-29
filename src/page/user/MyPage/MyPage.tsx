@@ -9,6 +9,7 @@ import {
   TopOverlay,
 } from '@/feature/my/component';
 import { useTabView } from '@/feature/my/hook';
+import type { MyPageUserInfo } from '@/feature/my/types';
 
 import styles from './MyPage.module.css';
 
@@ -16,11 +17,14 @@ const TABS = [
   { id: 'account', name: '계정 정보' },
   { id: 'activity', name: '내 활동' },
   { id: 'policy', name: '이용 안내' },
-];
+] as const;
 
 export default function MyPage() {
   const { userInfo, status } = useAuth();
-  const { TabView, changeTabView, currentTabViewId } = useTabView('account');
+  const { TabView, changeTabView, currentTabViewId } = useTabView(
+    TABS,
+    'account'
+  );
 
   if (status === 'loading') {
     return <div>Loading...</div>;
@@ -30,13 +34,15 @@ export default function MyPage() {
     return null;
   }
 
+  const myPageUserInfo: MyPageUserInfo = userInfo;
+
   return (
     <section className={styles.myPage}>
       <TopOverlay />
-      <CircleProfile userInfo={userInfo} />
+      <CircleProfile userInfo={myPageUserInfo} />
 
       <div className={styles.myPageLower}>
-        <MyInfo userInfo={userInfo} />
+        <MyInfo userInfo={myPageUserInfo} />
         <div className={styles.tabMenu}>
           {TABS.map(({ id, name }) => (
             <div
@@ -51,10 +57,10 @@ export default function MyPage() {
 
         <TabView>
           <TabView.View view='account'>
-            <AccountTab />
+            <AccountTab userInfo={myPageUserInfo} />
           </TabView.View>
           <TabView.View view='activity'>
-            <ActivityTab userInfo={userInfo} />
+            <ActivityTab userInfo={myPageUserInfo} />
           </TabView.View>
           <TabView.View view='policy'>
             <PolicyTab />

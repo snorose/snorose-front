@@ -5,6 +5,8 @@ import { IconChevronRight, IconPointCircle } from '@snorose/icons';
 import { Badge } from '@/shared/component';
 import { ROLE, ROLE_NAME } from '@/shared/constant';
 
+import type { MyPageUserInfo } from '@/feature/my/types';
+
 import styles from './MyInfo.module.css';
 
 const DEMOTION_LABEL = new Map([
@@ -12,7 +14,14 @@ const DEMOTION_LABEL = new Map([
   ['BLACKLIST', '영구강등'],
 ]);
 
-export default function MyInfo({ userInfo }) {
+type MyInfoProps = {
+  userInfo: Pick<
+    MyPageUserInfo,
+    'userRoleId' | 'blacklistType' | 'nickname' | 'studentNumber' | 'balance'
+  >;
+};
+
+export default function MyInfo({ userInfo }: MyInfoProps) {
   const roleId = userInfo?.userRoleId;
   const memberType =
     roleId === ROLE.blacklist
@@ -24,7 +33,8 @@ export default function MyInfo({ userInfo }) {
       <div className={styles.name}>{userInfo?.nickname}</div>
       <div className={styles.studentIdMemberType}>
         <div className={styles.studentId}>
-          {userInfo?.studentNumber.slice(0, 2)}학번
+          {userInfo?.studentNumber &&
+            `${userInfo.studentNumber.slice(0, 2)}학번`}
         </div>
         {memberType && (
           <>
@@ -46,7 +56,7 @@ export default function MyInfo({ userInfo }) {
         <div className={styles.pointWrapper}>
           <div className={styles.point}>
             <IconPointCircle width={32} height={32} color='var(--blue-4)' />
-            <span>{userInfo?.balance.toLocaleString()}</span>
+            <span>{userInfo?.balance?.toLocaleString()}</span>
           </div>
           <div className={styles.pointList}>
             포인트 내역 보기
