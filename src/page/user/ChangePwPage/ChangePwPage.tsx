@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useMutation } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 
 import {
   ActionButton,
@@ -17,6 +18,37 @@ import { updatePassword } from '@/apis';
 
 import styles from './ChangePwPage.module.css';
 
+type PasswordValidator = (value: string) => boolean;
+type PasswordInputStatus = 'default' | 'valid' | 'error';
+
+type PasswordField = {
+  id: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+  validate?: PasswordValidator;
+  errorMessage?: string;
+};
+
+type ChangePasswordRequest = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+type ChangePasswordResponse = {
+  isSuccess: true;
+  code: number;
+  message: string;
+  result: string;
+};
+
+type ChangePasswordErrorResponse = {
+  isSuccess: false;
+  code: number;
+  message: string;
+};
+
 export default function ChangePwPage() {
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -26,19 +58,34 @@ export default function ChangePwPage() {
   const [newPasswordCheck, setNewPasswordCheck] = useState('');
 
   const { mutate: updatePasswordMutate, isPending: isUpdatePasswordPending } =
-    useMutation({
+    useMutation<ChangePasswordResponse, Error, ChangePasswordRequest>({
       mutationKey: [MUTATION_KEY.updatePassword],
-      mutationFn: (body) => updatePassword(body),
+      mutationFn: updatePassword,
       onSuccess: () => {
         toast.success(TOAST.USER.editPassword);
         navigate('/my-page');
       },
-      onError: ({ response }) => {
-        toast.error(response.data.message);
+      onError: (error) => {
+        if (!isAxiosError<ChangePasswordErrorResponse>(error)) {
+          toast.error(TOAST.ERROR.SERVER);
+          return;
+        }
+
+        if (!error.response) {
+          toast.error(TOAST.ERROR.NETWORK);
+          return;
+        }
+
+        const message = error.response.data?.message;
+        toast.error(
+          typeof message === 'string' && message.trim()
+            ? message
+            : TOAST.ERROR.SERVER
+        );
       },
     });
 
-  const validatePasswordStrength = (password) => {
+  const validatePasswordStrength: PasswordValidator = (password) => {
     const spaceRegex = /^\S*$/;
     const specialCharRegex = /[!@#%^&*]/;
     const emojiRegex = /[\uD83C-\uDBFF\uDC00-\uDFFF]+/g;
@@ -54,11 +101,11 @@ export default function ChangePwPage() {
     );
   };
 
-  const validatePasswordMatch = (passwordCheck) => {
+  const validatePasswordMatch: PasswordValidator = (passwordCheck) => {
     return passwordCheck === newPassword;
   };
 
-  const inputProps = [
+  const inputProps: PasswordField[] = [
     {
       id: 'current-pw',
       label: '현재 비밀번호',
@@ -95,7 +142,7 @@ export default function ChangePwPage() {
     <main className={styles.changePasswordPage}>
       <header className={styles.topContainer}>
         <p>
-          <BackAppBar notFixed />
+          <BackAppBar title='' notFixed />
         </p>
         <div className={styles.submitBtn}>
           <ActionButton
@@ -123,7 +170,7 @@ export default function ChangePwPage() {
         <h1 className={styles.pageTitle}>비밀번호 변경</h1>
         <div className={styles.updatePasswordForm}>
           {inputProps.map(({ label, validate, errorMessage, ...props }) => {
-            let status = 'default';
+            let status: PasswordInputStatus = 'default';
 
             if (validate) {
               status = validate(props.value) ? 'valid' : 'error';
