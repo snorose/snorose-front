@@ -46,6 +46,16 @@ const RECRUITMENT_CONTENT = {
   ],
 };
 
+const ADDITIONAL_RECRUITMENT_CONTENT = {
+  contentList: ['모집 분야: 마케팅', '지원 마감: 2027년 1월 2일(토) 23:59까지'],
+  link: [
+    {
+      title: '추가 모집 공지',
+      url: '/board/notice/post/1941050',
+    },
+  ],
+};
+
 /** @type {PopupContent[]} */
 const POPUP_CONTENTS = [
   {
@@ -59,6 +69,18 @@ const POPUP_CONTENTS = [
     title: '‼️D-day‼️ 2027년 스노로즈 신입 리자 모집',
     startDate: '2026-12-28',
     endDate: '2026-12-28',
+  },
+  {
+    ...ADDITIONAL_RECRUITMENT_CONTENT,
+    title: '📣 2027년 스노로즈 신입 리자 추가 모집',
+    startDate: '2026-12-29',
+    endDate: '2027-01-01',
+  },
+  {
+    ...ADDITIONAL_RECRUITMENT_CONTENT,
+    title: '‼️D-day‼️ 2027년 스노로즈 신입 리자 추가 모집',
+    startDate: '2027-01-02',
+    endDate: '2027-01-02',
   },
   {
     title: '숙플레이스 및 주거 게시판 오픈 이벤트 안내',
