@@ -85,7 +85,7 @@ export default function SupportFormView({
 
   return (
     <div className={styles.container}>
-      <CloseAppBar backgroundColor={'#eaf5fd'}>
+      <CloseAppBar backgroundColor={'#fbfdff'}>
         <SubmitButton
           onClick={() => {
             setModal({ id: modalId, type: null });
@@ -119,7 +119,7 @@ export default function SupportFormView({
       <Profile userRoleId={userInfo.userRoleId} nickname={userInfo.nickname} />
 
       <div className={styles.form}>
-        <TextFieldBlue>
+        <TextFieldBlue required>
           <TextFieldBlue.Label>제목</TextFieldBlue.Label>
           <TextFieldBlue.Input
             placeholder={placeholders.title}
@@ -128,7 +128,7 @@ export default function SupportFormView({
           />
         </TextFieldBlue>
 
-        <TextareaFieldBlue>
+        <TextareaFieldBlue required>
           <TextareaFieldBlue.Label>{contentLabel}</TextareaFieldBlue.Label>
           <TextareaFieldBlue.Input
             placeholder={placeholders.content}

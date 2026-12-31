@@ -44,7 +44,7 @@ const TOAST = Object.freeze({
     delete: '문의글이 삭제되었어요',
   },
   REPORT: {
-    create: '신고글을 등록했어요',
+    create: (subGroup) => `${subGroup} 신고가 접수되었어요`,
   },
   USER: {
     editPassword: '비밀번호가 수정되었어요',

@@ -10,6 +10,13 @@ import { createReport } from '@/feature/support/api';
 
 import { createThumbnail } from '@/apis';
 
+const a = {
+  USER_REPORT: '이용자',
+  POST_REPORT: '게시글',
+  COMMENT_REPORT: '댓글',
+  EXAM_REVIEW_REPORT: '시험후기',
+};
+
 export default function useReportCreate() {
   const navigate = useNavigate();
 
@@ -19,8 +26,9 @@ export default function useReportCreate() {
 
   return useMutation({
     mutationFn: createReport,
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
       const { reportId } = data;
+      const { subGroup } = variables;
 
       createThumbnail(BOARD_ID.inquiryAndReport, reportId) //
         .catch((error) => {
@@ -34,7 +42,7 @@ export default function useReportCreate() {
         queryKey: QUERY_KEYS.myActivity.list('inquiryReport'),
       });
 
-      toast.success(TOAST.REPORT.create, {
+      toast.success(TOAST.REPORT.create(a[subGroup]), {
         label: '신고 확인',
         action: () => navigate(`/report/${reportId}`),
       });

@@ -8,7 +8,7 @@ import {
   PasswordInput,
 } from '@/shared/component';
 import { CONFIRM_MODAL_TEXT } from '@/shared/constant';
-import { ModalContext } from '@/shared/context/ModalContext';
+import { ModalContext } from '@/shared/context';
 import { useAuth } from '@/shared/hook';
 
 import styles from './DeleteAccountPage.module.css';
@@ -19,6 +19,8 @@ const DESCRIPTION_LIST = [
   '포인트가 음수인 경우, 재가입 후 인증하면 탈퇴 전 포인트로 설정돼요',
 ];
 
+const WITHDRAW_MODAL_ID = 'withdraw-account';
+
 export default function DeleteAccountPage() {
   const [password, setPassword] = useState('');
 
@@ -26,9 +28,7 @@ export default function DeleteAccountPage() {
   const { modal, setModal } = useContext(ModalContext);
 
   const handleModalPrimaryButtonClick = () => {
-    withdraw(password, {
-      onError: setModal({ id: null, type: null }),
-    });
+    void withdraw(password);
   };
 
   return (
@@ -65,13 +65,13 @@ export default function DeleteAccountPage() {
           <button
             disabled={password === ''}
             className={styles.deleteAccountButton}
-            onClick={() => setModal({ id: 'withdraw-account', type: null })}
+            onClick={() => setModal({ id: WITHDRAW_MODAL_ID, type: null })}
           >
             탈퇴하기
           </button>
         </div>
       </section>
-      {modal.id === 'withdraw-account' && (
+      {modal.id === WITHDRAW_MODAL_ID && (
         <ConfirmModal
           modalText={CONFIRM_MODAL_TEXT.WITHDRAW_ACCOUNT}
           onConfirm={handleModalPrimaryButtonClick}

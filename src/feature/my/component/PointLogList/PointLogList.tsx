@@ -12,12 +12,17 @@ export default function PointLogList() {
   const {
     items: pointList,
     ref,
+    hasNextPage,
     isFetchingNextPage,
   } = useSuspenseInfiniteScroll({
     queryKey: [QUERY_KEY.pointHistory],
     queryFn: ({ pageParam }) => getPointLogs({ page: pageParam }),
     getItemKey: (item) => item.id,
   });
+
+  if (pointList.length === 0 && !hasNextPage) {
+    return <p>적립된 포인트 내역이 없어요</p>;
+  }
 
   return (
     <ul className={styles.pointListContainer}>

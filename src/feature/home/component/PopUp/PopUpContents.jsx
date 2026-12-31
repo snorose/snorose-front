@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import calendarImage from './calendar.png';
-import newBoard from './newBoard.png';
 import styles from './PopUpContents.module.css';
-import recruitmentImage from './recruiting.png';
 
 /**
  * @typedef {Object} PopupLink
@@ -25,23 +23,12 @@ import recruitmentImage from './recruiting.png';
  * @property {string} endDate - 종료 날짜 (YYYY-MM-DD)
  */
 
-const RECRUITMENT_CONTENT = {
-  image: recruitmentImage,
-  contentList: [
-    '모집 일정: (서류제출) 12.14~12.28',
-    '지원자격: 스노로즈 정회원인 숙명인',
-  ],
+const ADDITIONAL_RECRUITMENT_CONTENT = {
+  contentList: ['모집 분야: 마케팅', '지원 마감: 2027년 1월 2일(토) 23:59까지'],
   link: [
     {
-      prefix: '문의: ',
-      title: '문의 및 신고 게시판',
-      url: '/inquiry/write',
-    },
-    {
-      prefix: '자세한 내용은 ',
-      title: '관련 공지',
-      url: '/board/notice/post/1940123',
-      suffix: '를 참고해주시길 바랍니다.',
+      title: '추가 모집 공지',
+      url: '/board/notice/post/1941050',
     },
   ],
 };
@@ -49,42 +36,22 @@ const RECRUITMENT_CONTENT = {
 /** @type {PopupContent[]} */
 const POPUP_CONTENTS = [
   {
-    ...RECRUITMENT_CONTENT,
-    title: '2027년 스노로즈 신입 리자 모집',
-    startDate: '2026-12-14',
-    endDate: '2026-12-27',
+    ...ADDITIONAL_RECRUITMENT_CONTENT,
+    title: '📣 2027년 스노로즈 신입 리자 추가 모집',
+    startDate: '2026-12-29',
+    endDate: '2027-01-01',
   },
   {
-    ...RECRUITMENT_CONTENT,
-    title: '‼️D-day‼️ 2027년 스노로즈 신입 리자 모집',
-    startDate: '2026-12-28',
-    endDate: '2026-12-28',
+    ...ADDITIONAL_RECRUITMENT_CONTENT,
+    title: '‼️D-day‼️ 2027년 스노로즈 신입 리자 추가 모집',
+    startDate: '2027-01-02',
+    endDate: '2027-01-02',
   },
   {
-    title: '숙플레이스 및 주거 게시판 오픈 이벤트 안내',
-    description:
-      '숙플레이스와 주거 게시판 오픈을 기념해 후기 이벤트가 진행됩니다.',
-    contentList: [
-      '참여 기간: 2026년 9월 1일(화) ~ 9월 22일(화)',
-      '참여 방법: 숙플레이스 또는 주거 게시판에 필수 해시태그와 조건에 맞춰 후기 작성',
-      '보상: 조건 충족 참여자 전원 10 point, 우수 작성자 추가 20 point 지급',
-    ],
-    image: newBoard,
-    link: [
-      {
-        title: '스노로즈 공지',
-        url: '/board/notice/post/1915197',
-        isExternal: false,
-      },
-    ],
-    startDate: '2026-08-30',
-    endDate: '2026-09-05',
-  },
-  {
-    title: '[캘린더] 12월 스노로즈 일정',
+    title: '[캘린더] 1월 스노로즈 일정',
     image: calendarImage,
-    startDate: '2026-11-28',
-    endDate: '2026-12-10',
+    startDate: '2026-12-28',
+    endDate: '2027-01-10',
   },
 ];
 
