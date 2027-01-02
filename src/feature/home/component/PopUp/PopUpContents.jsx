@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import calendarImage from './calendar.png';
 import styles from './PopUpContents.module.css';
+import privacyConsentTableImage from './privacyConsentTable.png';
 
 /**
  * @typedef {Object} PopupLink
@@ -15,10 +16,10 @@ import styles from './PopUpContents.module.css';
 /**
  * @typedef {Object} PopupContent
  * @property {string} title - 팝업 섹션 제목
- * @property {string | null} description - 팝업 섹션 설명
- * @property {string[] | null} contentList - 본문 내용 배열 (리스트 아이템)
- * @property {PopupLink[] | null} link - 링크 목록
- * @property {string | null} image - 이미지 경로
+ * @property {string | import('react').ReactNode | null} [description] - 팝업 섹션 설명
+ * @property {(string | { key: string, content: import('react').ReactNode })[] | null} [contentList] - 본문 내용 배열 (리스트 아이템)
+ * @property {PopupLink[] | null} [link] - 링크 목록
+ * @property {string | null} [image] - 이미지 경로
  * @property {string} startDate - 시작 날짜 (YYYY-MM-DD)
  * @property {string} endDate - 종료 날짜 (YYYY-MM-DD)
  */
@@ -35,6 +36,65 @@ const ADDITIONAL_RECRUITMENT_CONTENT = {
 
 /** @type {PopupContent[]} */
 const POPUP_CONTENTS = [
+  {
+    title: '개인정보처리방침 개정 안내',
+    description: (
+      <div className={styles.popupSectionParagraphs}>
+        <p className={styles.popupSectionContent}>
+          보다 나은 서비스 제공 및 이용환경 개선을 위하여 스노로즈의
+          개인정보처리방침 및 개인정보 수집·이용 동의문이 개정됩니다.
+        </p>
+        <p className={styles.popupSectionContent}>
+          이번 개정에는 서비스 이용 분석 도구(Google Analytics 4, 이하 GA4)의
+          도입에 따른 정보 처리 사항, 개인정보 관리 기준의 구체화 및 이용자의
+          권리 보호의 구체화 등이 반영되었습니다.
+        </p>
+        <p className={styles.popupSectionContent}>
+          <strong>서비스 이용 분석의 기본 설정값은 ‘허용’일 예정</strong>
+          이며,{' '}
+          <strong className={styles.nowrap}>
+            이용자는 마이페이지의 개인정보 및 설정 관리
+          </strong>
+          에서 서비스 이용 분석을{' '}
+          <strong>언제든지 허용하거나 거부할 수 있습니다. </strong>
+          <strong className={styles.nowrap}>
+            (2027년 2월 1일부터 설정 확인 가능)
+          </strong>
+        </p>
+        <p className={styles.popupSectionContent}>
+          자세한 변경사항은{' '}
+          <Link
+            className={styles.popupSectionLink}
+            to='/board/notice/post/1941300'
+          >
+            개인정보처리방침 개정 안내 공지사항
+          </Link>
+          을 통해 확인해 주세요.
+        </p>
+      </div>
+    ),
+    contentList: [
+      {
+        key: '개정 공고일',
+        content: (
+          <>
+            <strong>개정 공고일:</strong> 2027년 1월 1일
+          </>
+        ),
+      },
+      {
+        key: '개정 시행일',
+        content: (
+          <>
+            <strong>개정 시행일:</strong> 2027년 2월 1일
+          </>
+        ),
+      },
+    ],
+    image: privacyConsentTableImage,
+    startDate: '2027-01-01',
+    endDate: '2027-02-01',
+  },
   {
     ...ADDITIONAL_RECRUITMENT_CONTENT,
     title: '📣 2027년 스노로즈 신입 리자 추가 모집',
@@ -104,19 +164,32 @@ export const PopUpContents = ({ filteredContents }) => {
             <h3 className={styles.popupSectionTitle}>{section.title}</h3>
           )}
 
-          {section.description && (
-            <p className={styles.popupSectionContent}>{section.description}</p>
-          )}
+          {section.description &&
+            (typeof section.description === 'string' ? (
+              <p className={styles.popupSectionContent}>
+                {section.description}
+              </p>
+            ) : (
+              section.description
+            ))}
 
           {(section.contentList || section.link) && (
             <ul
               className={`${styles.popupSectionContent} ${styles.popupSectionContentList}`}
             >
-              {section.contentList?.map((content) => (
-                <li key={content} className={styles.popupSectionListItem}>
-                  {content}
-                </li>
-              ))}
+              {section.contentList?.map((item) => {
+                const isStructuredItem =
+                  typeof item === 'object' && item !== null && 'key' in item;
+
+                return (
+                  <li
+                    key={isStructuredItem ? item.key : item}
+                    className={styles.popupSectionListItem}
+                  >
+                    {isStructuredItem ? item.content : item}
+                  </li>
+                );
+              })}
 
               {section.link?.map((link) => (
                 <li key={link.title} className={styles.popupSectionListItem}>

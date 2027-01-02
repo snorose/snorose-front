@@ -20,11 +20,25 @@
   color: var(--blue-4);
 }
 
+.popupSectionParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
 .popupSectionContent {
   font: var(--text-body-2-reg);
   color: var(--grey-4);
   word-break: keep-all;
   white-space: pre-line;
+}
+
+.popupSectionContent strong {
+  font-weight: 700;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .popupSectionContentList {
